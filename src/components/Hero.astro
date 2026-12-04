@@ -51,8 +51,8 @@ import { withBase } from '../lib/url';
   <dl class="hero__metrics">
     {profile.metrics.map((metric) => (
       <div class="hero__metric">
-        <dt class="hero__metric-label">{metric.label}</dt>
         <dd class="hero__metric-value mono">{metric.value}</dd>
+        <dt class="hero__metric-label">{metric.label}</dt>
         <dd class="hero__metric-context">{metric.context}</dd>
       </div>
     ))}

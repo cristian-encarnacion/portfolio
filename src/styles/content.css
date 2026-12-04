@@ -99,18 +99,18 @@
 .hero__metric {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
 }
 
 .hero__metric-label {
-  order: 2;
   color: var(--color-text-soft);
   font-size: var(--text-sm);
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .hero__metric-value {
-  order: 1;
   color: var(--color-text-strong);
   font-size: var(--text-3xl);
   font-weight: 500;
@@ -119,7 +119,6 @@
 }
 
 .hero__metric-context {
-  order: 3;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
@@ -211,7 +210,7 @@
 
 .skills-item {
   display: flex;
-  align-items: baseline;
+  align-items: start;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.85rem;
