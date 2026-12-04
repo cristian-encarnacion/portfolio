@@ -1,0 +1,336 @@
+[
+  {
+    "id": "adn-te-cuida",
+    "index": "01",
+    "title": "ADN Te Cuida",
+    "category": "Sector Público",
+    "year": "2025",
+    "clientOrContext": "Alcaldía del Distrito Nacional",
+    "summary": "Gestión de opiniones ciudadanas con folio único y enrutamiento automático a la dirección responsable.",
+    "description": "La Alcaldía del Distrito Nacional concentra en ADN Te Cuida las opiniones, sugerencias y reclamos que llegan por distintos canales. Cada reporte se registra con un folio único y queda en una bandeja con su tipo, su estado y la dirección municipal asignada. El personal consulta pendientes, respondidas y vencidas sin perder el historial del caso.",
+    "challenge": "Los reportes llegaban separados por canal y no había una forma confiable de saber quién los atendía. Sin folio ni clasificación, una solicitud podía quedar sin dueño o repetirse en otra dirección.",
+    "solution": "Construí el registro con folio único y una tabla de tipos de opinión. Al guardar un caso, el sistema lo clasifica y lo envía a la dirección correspondiente según el departamento y la sede. La bandeja de entrada, el buzón de salida y los catálogos de direcciones y usuarios se administran desde el mismo panel.",
+    "impact": "Mayor trazabilidad en la atención ciudadana y reducción de tiempos de derivación interna entre áreas municipales.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "MySQL"
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Interfaz de gestión ciudadana ADN Te Cuida",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Vista principal de gestión y folios ciudadanos",
+        "caption": "Panel de recepción y seguimiento de folios ciudadanos"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Inicio de sesión de ADN Te Escucha",
+        "caption": "Acceso al sistema de gestión ciudadana"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Buzón de salida de opiniones respondidas",
+        "caption": "Trazabilidad de folios atendidos"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Catálogo de departamentos municipales",
+        "caption": "Departamentos disponibles para el enrutamiento"
+      },
+      {
+        "file": "5.webp",
+        "alt": "Catálogo de direcciones municipales",
+        "caption": "Direcciones y sedes del Distrito Nacional"
+      },
+      {
+        "file": "6.webp",
+        "alt": "Creación de nuevos usuarios del sistema",
+        "caption": "Alta de usuarios y niveles de acceso"
+      },
+      {
+        "file": "7.webp",
+        "alt": "Datos del administrador del sistema",
+        "caption": "Gestión de la cuenta de superadministrador"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "b2m",
+    "index": "02",
+    "title": "B2M",
+    "category": "Plataforma Web",
+    "year": "2024",
+    "clientOrContext": "Cliente Privado · Inmobiliaria",
+    "summary": "Plataforma web para explorar, apartar y alquilar apartamentos con flujo directo de reserva.",
+    "description": "B2M reúne el catálogo de apartamentos, el apartado en línea y la gestión del alquiler para una inmobiliaria. El visitante filtra unidades por disponibilidad, abre la ficha del inmueble y solicita un apartado desde el sitio. Cada solicitud queda registrada con los datos de la propiedad y del interesado.",
+    "challenge": "La disponibilidad se manejaba con coordinación manual y los apartados se confirmaban por mensajes. Eso dejaba al cliente sin una respuesta clara y al equipo sin un registro único de cada unidad.",
+    "solution": "Implementé un catálogo con filtros y un estado de disponibilidad que cambia cuando se aparta una unidad. El alta de apartado y la solicitud de alquiler siguen un recorrido común, con la información guardada en MySQL.",
+    "impact": "Experiencia directa y ordenada para captar inquilinos y formalizar apartados desde cualquier dispositivo.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "cover": null,
+    "coverAlt": "Sin imágenes",
+    "gallery": [],
+    "featured": false
+  },
+  {
+    "id": "centro-gestion-servicios",
+    "index": "03",
+    "title": "Centro de Gestión de Servicios",
+    "category": "Sector Público",
+    "year": "2025",
+    "clientOrContext": "Alcaldía del Distrito Nacional",
+    "summary": "Portal interno para solicitar certificaciones laborales con emisión automatizada de documentos oficiales.",
+    "description": "Este portal digitaliza la solicitud de certificaciones laborales del personal municipal. El empleado elige entre certificaciones y constancias, ingresa su carnet o cédula y el sistema valida el registro antes de generar el documento. Lo emitido sale con un formato único, listo para descargar o entregar.",
+    "challenge": "Cada certificación se redactaba a mano y el solicitante esperaba a que Recursos Humanos revisara los datos. El proceso consumía tiempo y dejaba poca constancia de lo emitido.",
+    "solution": "Conecté el formulario con los registros internos de la institución. La validación evita documentos incompletos y la plantilla completa los campos automáticamente. El panel muestra qué solicitudes están listas y cuáles necesitan revisión.",
+    "impact": "Optimización directa de procesos internos de Recursos Humanos y reducción de carga operativa manual.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "HTML",
+      "CSS"
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Centro de Gestión de Servicios institucional",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Arquitectura de generación de documentos oficiales",
+        "caption": "Motor de validación y emisión documental"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Acceso al Centro de Gestión de Servicios",
+        "caption": "Ingreso al portal de Gestión Humana"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Formulario de solicitud de certificación",
+        "caption": "Validación de identidad para la emisión documental"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "ecashlottery",
+    "index": "04",
+    "title": "EcashLottery",
+    "category": "Producto Digital",
+    "year": "2024",
+    "clientOrContext": "Producto Colaborativo",
+    "summary": "Sistema de recompensas colaborativas diseñado para acumular puntos y canjear beneficios fácilmente.",
+    "description": "EcashLottery es una app de sorteos en la que cada boleto entra a un concurso con menos participantes y el premio se reparte entre menos manos. El usuario compra desde el teléfono, paga en segundos y recibe el resultado cuando cierra el sorteo. La landing reúne testimonios, instrucciones de descarga y las secciones de sorteos, nosotros y ayuda.",
+    "challenge": "Los saldos de puntos y los boletos debían seguir siendo consistentes mientras varias personas compraban y canjeaban a la vez. Cualquier desfase entre el pago y el saldo se notaba en la cuenta del usuario.",
+    "solution": "Las operaciones de puntos y canjes quedaron bajo control transaccional en MySQL. Redis guarda las consultas frecuentes de saldos y catálogo para responder rápido sin leer la base en cada pantalla. La interfaz en React muestra el historial de movimientos y el estado de cada sorteo.",
+    "impact": "Flujo fluido de fidelización con control seguro de balances y canjes.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "Redis",
+      "MySQL"
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Sistema de recompensas EcashLottery",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Catálogo de beneficios y canjes en EcashLottery",
+        "caption": "Vista de recompensas e historial de puntos"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Testimonios y acceso a la aplicación",
+        "caption": "Presentación de la aplicación eCashLottery"
+      },
+      {
+        "file": "2.webp",
+        "alt": "Descarga de la aplicación móvil",
+        "caption": "Disponible en Google Play y App Store"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Información de sorteos y boletos",
+        "caption": "Detalle de sorteo y premio acumulado"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "visas-united-states",
+    "index": "05",
+    "title": "Visas United States",
+    "category": "Plataforma Web",
+    "year": "2024",
+    "clientOrContext": "Proyecto Web Informativo",
+    "summary": "Portal de guías paso a paso y recursos organizados para trámites de visa hacia Estados Unidos.",
+    "description": "El portal reúne requisitos, formularios y pasos de un trámite de visa a Estados Unidos en un solo sitio. El visitante entra por tipo de trámite, lee la guía correspondiente y encuentra el formulario DS-160 o I-130 según su caso. El contenido está organizado para leerse bien desde el celular.",
+    "challenge": "La información oficial está dispersa y usa un lenguaje denso. Quien aplica por primera vez no sabe por dónde empezar ni qué formulario le corresponde.",
+    "solution": "Armé la estructura con Astro y separé el contenido por tipo de visa y por formulario. La navegación directa a cada guía acorta la búsqueda, y el diseño de lectura móvil mantiene los pasos visibles. El cuestionario de calificación recoge los datos personales antes de pasar al formulario.",
+    "impact": "Acceso inmediato a guías claras con tiempos de carga mínimos y excelente legibilidad.",
+    "stack": [
+      "Astro",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Portal de guías Visas United States",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Guías paso a paso de trámites consulares",
+        "caption": "Estructura editorial optimizada para lectura"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Servicios y formularios de visa",
+        "caption": "Recursos organizados por tipo de trámite"
+      },
+      {
+        "file": "2.webp",
+        "alt": "Sección 'Nosotros' del portal",
+        "caption": "Misión, visión e integridad del equipo"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Formulario de contacto del portal",
+        "caption": "Canales de atención para consultas de visa"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Cuestionario de calificación para visa",
+        "caption": "Formulario de datos personales"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "fast-life",
+    "index": "06",
+    "title": "Fast Life",
+    "category": "Móvil & Bienestar",
+    "year": "2024",
+    "clientOrContext": "Aplicación Móvil",
+    "summary": "Guía paso a paso para practicar ayuno intermitente de manera estructurada y comprensible.",
+    "description": "Fast Life acompaña el ayuno intermitente con etapas definidas y un seguimiento diario. La app muestra la ventana horaria activa, el temporizador y el avance de la jornada. Las indicaciones aparecen cuando se necesitan, sin configuraciones previas que retrasen el inicio.",
+    "challenge": "Un hábito diario se abandona cuando la app pide demasiadas decisiones. Había que evitar que el usuario configurara cada ventana antes de empezar y darle una guía clara desde el primer día.",
+    "solution": "Construí la interfaz con React Native y Expo y dejé el seguimiento en una sola pantalla. Las etapas y las ventanas se explican en el momento en que se usan, y el temporizador muestra el tiempo restante sin salir de la pantalla.",
+    "impact": "Experiencia móvil fluida y sin fricciones para mantener constancia en las rutinas.",
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript"
+    ],
+    "cover": null,
+    "coverAlt": "Sin imágenes",
+    "gallery": [],
+    "featured": false
+  },
+  {
+    "id": "junta-de-vecinos",
+    "index": "07",
+    "title": "Junta de Vecinos",
+    "category": "Gestión",
+    "year": "2023",
+    "clientOrContext": "Software Comunitario",
+    "summary": "Plataforma para la gestión administrativa, registros y organización interna de juntas de vecinos.",
+    "description": "La app ordena la administración de una junta de vecinos: miembros, cuotas, actas y comunicaciones internas conviven en un panel centralizado. La directiva consulta quién está al día, revisa el historial de actas y prepara reportes sin recurrir a hojas de cálculo.",
+    "challenge": "Los registros estaban repartidos entre Excel y papel. Alguien de la directiva tenía que cruzar los datos para saber quién debía una cuota o en qué acta se aprobó una decisión.",
+    "solution": "Modelé socios, cuotas y actas en MySQL y expuse los módulos a través de una API en Express. El panel en React permite dar de alta vecinos, registrar pagos y consultar los reportes ordenados.",
+    "impact": "Mejor organización comunitaria y acceso centralizado a la información administrativa.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "cover": null,
+    "coverAlt": "Sin imágenes",
+    "gallery": [],
+    "featured": false
+  },
+  {
+    "id": "ticket",
+    "index": "08",
+    "title": "Ticket",
+    "category": "Sistemas Internos",
+    "year": "2024",
+    "clientOrContext": "Gestión Operativa Interna",
+    "summary": "Sistema para la gestión y seguimiento de solicitudes internas, como compras y suministros.",
+    "description": "Ticket concentra las solicitudes internas de compras, suministros y soporte en un solo flujo. Cada pedido queda asociado a un área, un responsable y un estado, con el historial de aprobaciones visible para quien lo sigue.",
+    "challenge": "Los pedidos se enviaban por correo o chat y se perdía el rastro de quién los aprobó. No había una vista común para saber qué estaba pendiente en cada departamento.",
+    "solution": "Definí estados y transiciones para cada ticket y registré cada cambio en un historial. Laravel gestiona las reglas de aprobación, MySQL guarda el responsable y el área, y React muestra el listado filtrado por estado.",
+    "impact": "Mayor visibilidad operativa y control ágil sobre solicitudes de compras y suministros.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Laravel",
+      "MySQL"
+    ],
+    "cover": null,
+    "coverAlt": "Sin imágenes",
+    "gallery": [],
+    "featured": false
+  },
+  {
+    "id": "cobroya",
+    "index": "09",
+    "title": "CobroYa",
+    "category": "App Móvil",
+    "year": "2026",
+    "clientOrContext": "App Android · Prestamistas independientes",
+    "summary": "App Android para prestar dinero en RD$ y cobrarlo en cuotas, con datos cifrados y funcionamiento sin internet.",
+    "description": "CobroYa permite registrar clientes, préstamos en RD$ y pagos en cuotas semanales, quincenales o mensuales sin depender de internet. Todo se guarda en SQLite local con cifrado AES-GCM: clientes, contratos en PDF y fotos de evidencia. La pantalla de inicio resume el total por cobrar, los cobros de hoy y de la semana, las cuotas vencidas y el monto en mora.",
+    "challenge": "Los prestamistas independientes seguían los cobros en papel o hojas de cálculo, sin una vista clara de quién debe, cuánto y cuándo paga. Los datos personales y los contratos quedaban expuestos y la herramienta tenía que funcionar incluso sin conexión.",
+    "solution": "Construí la app con React Native y Expo sobre una base SQLite local. Separé el cálculo de cuotas, mora y abonos en un módulo de dominio puro y cubrí los casos límite con pruebas automáticas. Los datos se cifran con AES-GCM y la clave maestra solo se desenvolve en memoria durante la sesión; los respaldos son ZIP cifrados que se restauran sin red. Cada pago genera una versión nueva del contrato sin borrar la anterior.",
+    "impact": "Control claro de la cartera desde el celular, sin conexión y con datos, contratos y evidencias cifrados.",
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "SQLite"
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Portada de CobroYa con el resumen de cobros",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Portada de CobroYa: sabe quién te debe, cuánto y cuándo te paga",
+        "caption": "Presentación de la app para prestamistas independientes"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Pantalla de inicio con el resumen de cobros",
+        "caption": "Total por cobrar, cobros de hoy y de la semana, y cuotas vencidas"
+      },
+      {
+        "file": "2.webp",
+        "alt": "Listado de clientes con búsqueda por nombre o cédula",
+        "caption": "Alta, búsqueda y edición de clientes"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Pantalla de préstamos con cuotas activas",
+        "caption": "Préstamos activos, liquidados y simulador de cuotas"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Ajustes de mora, días de gracia y seguridad",
+        "caption": "Configuración de mora, respaldos y acceso local"
+      }
+    ],
+    "featured": false
+  }
+]

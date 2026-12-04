@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../lib/content';
 ---
 
 <BaseLayout
-  title="Cristian Josué Encarnación Vicioso — Software Engineer"
-  description="Portfolio profesional de Cristian Josué Encarnación Vicioso, Software Engineer & Full Stack Developer."
+  title={`${profile.name} — Software Engineer`}
+  description={`${profile.kicker}. ${profile.bio}`}
 >
-  <main>
-    <h1>Cristian Josué Encarnación Vicioso</h1>
-    <p>Software Engineer · Full Stack Developer</p>
+  <main class="container section">
+    <h1>{profile.name}</h1>
+    <p class="text-soft">{profile.kicker}</p>
   </main>
 </BaseLayout>
