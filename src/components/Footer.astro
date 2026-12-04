@@ -1,0 +1,22 @@
+---
+import { profile } from '../lib/content';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__meta">
+      <span class="site-footer__name">{profile.name}</span>
+      <span aria-hidden="true">·</span>
+      <span class="mono">© {year}</span>
+      <span aria-hidden="true">·</span>
+      <span>{profile.location}</span>
+    </p>
+
+    <nav class="site-footer__links" aria-label="Perfiles externos">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</footer>

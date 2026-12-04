@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import ProjectsExplorer from '../../components/islands/ProjectsExplorer';
+import { getProjectImage } from '../../lib/assets';
+import { profile, projects } from '../../lib/content';
+import { responsiveImage } from '../../lib/images';
+
+const projectsWithImages = await Promise.all(
+  projects.map(async (project) => {
+    const image = getProjectImage(project.id, project.cover);
+    return {
+      ...project,
+      coverImage: image ? await responsiveImage(image, [480, 720, 960]) : null,
+    };
+  }),
+);
+---
+
+<BaseLayout
+  title={`Proyectos — ${profile.shortName}`}
+  description="Catálogo de proyectos web, aplicaciones móviles y sistemas internos desarrollados para el sector público y clientes privados."
+>
+  <ProjectsExplorer projects={projectsWithImages} client:idle />
+  <ContactSection />
+</BaseLayout>

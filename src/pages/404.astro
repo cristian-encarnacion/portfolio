@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowLeft } from 'lucide-react';
+import { profile } from '../lib/content';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title={`Página no encontrada — ${profile.shortName}`}
+  description="La página que buscas no existe o fue movida."
+>
+  <section class="section container not-found">
+    <p class="section-kicker">Error 404</p>
+    <h1 class="page-title">Página no encontrada</h1>
+    <p class="section__text">
+      La página que buscas no existe o fue movida. Puedes volver al inicio o revisar los
+      proyectos.
+    </p>
+    <div class="hero__actions">
+      <a class="button button--primary" href={withBase('/')}>
+        <ArrowLeft size={15} aria-hidden="true" />
+        <span>Volver al inicio</span>
+      </a>
+      <a class="button button--outline" href={withBase('/proyectos/')}>Ver proyectos</a>
+    </div>
+  </section>
+</BaseLayout>

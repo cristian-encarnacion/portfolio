@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile } from '../lib/content';
+import ContactSection from '../components/ContactSection.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import Hero from '../components/Hero.astro';
+import SkillsSection from '../components/islands/SkillsSection';
+import { profile, skills } from '../lib/content';
 ---
 
 <BaseLayout
   title={`${profile.name} — Software Engineer`}
   description={`${profile.kicker}. ${profile.bio}`}
 >
-  <main class="container section">
-    <h1>{profile.name}</h1>
-    <p class="text-soft">{profile.kicker}</p>
-  </main>
+  <Hero />
+  <SkillsSection groups={skills} featuredOnly client:visible />
+  <FeaturedProjects />
+  <ExperienceList />
+  <ContactSection />
 </BaseLayout>
