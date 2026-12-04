@@ -136,6 +136,21 @@
   font-size: var(--text-xs);
 }
 
+@media (max-width: 1023px) {
+  .hero__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__bio {
+    margin-inline: auto;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero {
     padding-block: 4.5rem 5rem;
