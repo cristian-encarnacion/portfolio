@@ -1,0 +1,50 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Salidas de compilación y caché
+dist/
+.astro/
+.output/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores y herramientas locales
+.vscode/
+.idea/
+*.swp
+*.swo
+.opencode/
+.claude/
+.cursor/
+
+# Herramientas internas del proyecto
+.devmaker/
+.devmaker*
+*.devmaker
+dev-maker.db
+AGENTS.md
+CLAUDE.md
+
+# Referencia temporal de la migración
+legacy/
