@@ -34,7 +34,7 @@ Cada proyecto vive en `src/assets/proyectos/<slug>/`, donde `<slug>` es el `id` 
 ## Imágenes generales
 
 - `src/assets/imagenes/logo.webp`: retrato usado en el hero.
-- La foto del CV se guarda aquí también, con un único nombre.
+- `src/assets/imagenes/retrato-cv.jpg`: foto usada en la página del CV. Es la única copia del retrato.
 
 ## Fuentes
 
