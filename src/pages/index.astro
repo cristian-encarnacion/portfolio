@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import Hero from '../components/Hero.astro';
+import SkillsSection from '../components/islands/SkillsSection';
+import { profile, skills } from '../lib/content';
 ---
 
 <BaseLayout
-  title="Cristian Josué Encarnación Vicioso — Software Engineer"
-  description="Portfolio profesional de Cristian Josué Encarnación Vicioso, Software Engineer & Full Stack Developer."
+  title={`${profile.name} — Software Engineer`}
+  description={`${profile.kicker}. ${profile.bio}`}
 >
-  <main>
-    <h1>Cristian Josué Encarnación Vicioso</h1>
-    <p>Software Engineer · Full Stack Developer</p>
-  </main>
+  <Hero />
+  <SkillsSection groups={skills} featuredOnly client:visible />
+  <FeaturedProjects />
+  <ExperienceList />
+  <ContactSection />
 </BaseLayout>

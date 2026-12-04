@@ -2,12 +2,10 @@
 
 Índice de la documentación del portfolio.
 
-- [Plan de migración](./plan-migracion.md): fases, tareas y criterios de aceptación para pasar de Cloudflare a GitHub Pages con Astro.
-- `arquitectura.md`: estructura de carpetas, rutas y componentes.
-- `datos.md`: fuentes JSON, esquemas y reglas de edición.
-- `assets.md`: organización de imágenes, fuentes e iconos.
-- `despliegue.md`: CI/CD, GitHub Pages y variables de entorno.
-- `cv.md`: generación del CV desde los datos.
-- `contenido.md`: cómo actualizar textos, proyectos, experiencia y contacto.
-
-Los documentos que aún no existen se crean en la fase de documentación de la migración.
+- [Arquitectura](./arquitectura.md): stack, rutas, componentes, librerías y estilos.
+- [Datos](./datos.md): fuentes JSON, esquemas Zod y reglas de edición.
+- [Assets](./assets.md): organización de imágenes, fuentes e iconos.
+- [Despliegue](./despliegue.md): CI/CD, GitHub Pages y comprobaciones.
+- [CV](./cv.md): generación del CV y del PDF desde los datos.
+- [Contenido](./contenido.md): cómo actualizar textos, proyectos, experiencia y contacto.
+- [Plan de migración](./plan-migracion.md): fases y criterios de la migración a Astro y GitHub Pages.

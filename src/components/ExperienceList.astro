@@ -1,0 +1,46 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { experience } from '../lib/content';
+import { withBase } from '../lib/url';
+
+const items = experience.filter((item) => item.featured);
+---
+
+<section id="experiencia" class="section section--bordered container">
+  <div class="section__header">
+    <div class="section__intro">
+      <h2 class="section__title">Experiencia reciente</h2>
+      <p class="section__text">
+        Trayectoria diseñando y desarrollando aplicaciones para el sector público y clientes
+        privados, de punta a punta.
+      </p>
+    </div>
+    <a class="button button--outline" href={withBase('/experiencia/')}>
+      <span>Ver experiencia y formación</span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="experience-list">
+    {items.map((item) => (
+      <article class="experience-item">
+        <div class="experience-item__aside">
+          <p class="experience-item__period mono">{item.period}</p>
+          <p class="experience-item__company">
+            {item.company} · {item.location}
+          </p>
+        </div>
+        <div class="experience-item__body">
+          <h3 class="experience-item__role">{item.role}</h3>
+          <p class="experience-item__summary">{item.summary}</p>
+          <ul class="experience-item__achievements">
+            {item.achievements.map((achievement) => (
+              <li>{achievement}</li>
+            ))}
+          </ul>
+          <p class="experience-item__stack">{item.stack.join(' · ')}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

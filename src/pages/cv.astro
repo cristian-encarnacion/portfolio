@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import retrato from '../assets/imagenes/retrato-cv.jpg';
+import { education, experience, profile, projects, skills } from '../lib/content';
+import '../styles/cv.css';
+
+const featuredProjects = projects.filter((project) => project.featured);
+---
+
+<BaseLayout
+  title={`CV — ${profile.name}`}
+  description={`Currículum de ${profile.name}, ${profile.kicker}.`}
+>
+  <article class="cv">
+    <header class="cv__header">
+      <div>
+        <h1 class="cv__name">{profile.name}</h1>
+        <p class="cv__role">{profile.kicker}</p>
+        <ul class="cv__contact">
+          <li>{profile.location}</li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              github.com/cristian-encarnacion
+            </a>
+          </li>
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/cristian-encarnacion-8hbw
+            </a>
+          </li>
+        </ul>
+      </div>
+      <Image
+        src={retrato}
+        alt={`Retrato de ${profile.name}`}
+        width={208}
+        height={208}
+        class="cv__photo"
+        loading="eager"
+      />
+    </header>
+
+    <section class="cv__section">
+      <h2>Perfil</h2>
+      <div class="cv__section-body">
+        <p class="cv__text">{profile.bio}</p>
+      </div>
+    </section>
+
+    <section class="cv__section">
+      <h2>Experiencia profesional</h2>
+      <div class="cv__section-body">
+        {experience.map((item) => (
+          <article class="cv__entry">
+            <div class="cv__entry-header">
+              <h3 class="cv__entry-title">{item.role}</h3>
+              <p class="cv__entry-meta">{item.period}</p>
+            </div>
+            <p class="cv__entry-sub">{item.company} · {item.location}</p>
+            <p class="cv__text">{item.summary}</p>
+            <ul class="cv__list">
+              {item.achievements.map((achievement) => (
+                <li>{achievement}</li>
+              ))}
+            </ul>
+            <div class="cv__tags">
+              {item.stack.map((tech) => (
+                <span class="cv__tag">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv__section">
+      <h2>Proyectos destacados</h2>
+      <div class="cv__section-body">
+        {featuredProjects.map((project) => (
+          <article class="cv__entry">
+            <div class="cv__entry-header">
+              <h3 class="cv__entry-title">{project.title}</h3>
+              <p class="cv__entry-meta">{project.year} · {project.category}</p>
+            </div>
+            <p class="cv__entry-sub">{project.clientOrContext}</p>
+            <p class="cv__text">{project.summary}</p>
+            <div class="cv__tags">
+              {project.stack.map((tech) => (
+                <span class="cv__tag">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv__section">
+      <h2>Habilidades técnicas</h2>
+      <div class="cv__section-body">
+        {skills.map((group) => (
+          <p class="cv__skill-group">
+            <strong>{group.category}:</strong> {group.items.map((item) => item.name).join(', ')}
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv__section">
+      <h2>Formación académica</h2>
+      <div class="cv__section-body">
+        {education.map((item) => (
+          <article class="cv__entry">
+            <div class="cv__entry-header">
+              <h3 class="cv__entry-title">{item.degree}</h3>
+              <p class="cv__entry-meta">{item.status}</p>
+            </div>
+            <p class="cv__entry-sub">{item.institution}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

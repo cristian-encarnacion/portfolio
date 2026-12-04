@@ -1,0 +1,36 @@
+{
+  "name": "Cristian Josué Encarnación Vicioso",
+  "shortName": "Cristian Josué",
+  "kicker": "Software Engineer · Full Stack Developer",
+  "headline": "Hola, me llamo Cristian Encarnación.",
+  "bio": "Ingeniero de software full-stack. Diseño y desarrollo aplicaciones web y móviles de punta a punta para el sector público y clientes privados.",
+  "availabilityBadge": "Disponible para proyectos y equipos",
+  "location": "Santo Domingo, República Dominicana",
+  "email": "cristianjosue0610@gmail.com",
+  "github": "https://github.com/cristian-encarnacion",
+  "linkedin": "https://www.linkedin.com/in/cristian-encarnacion-8hbw",
+  "heroImage": "logo.webp",
+  "heroImageAlt": "Retrato en blanco y negro de Cristian Encarnación",
+  "metrics": [
+    {
+      "value": "4+",
+      "label": "Años de experiencia",
+      "context": "Desarrollo web y software a medida"
+    },
+    {
+      "value": "9",
+      "label": "Proyectos destacados",
+      "context": "Sector público y clientes privados"
+    },
+    {
+      "value": "5",
+      "label": "Áreas técnicas",
+      "context": "Frontend, Backend, Móvil, Datos e Infra"
+    },
+    {
+      "value": "100%",
+      "label": "Ciclo completo",
+      "context": "Desde el diseño hasta el despliegue"
+    }
+  ]
+}

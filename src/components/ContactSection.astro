@@ -1,0 +1,45 @@
+---
+import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import { contact } from '../lib/content';
+import { buildGmailComposeUrl } from '../lib/gmail';
+import { withBase } from '../lib/url';
+
+const gmailUrl = buildGmailComposeUrl({
+  to: contact.email,
+  subject: contact.gmailSubject,
+  body: contact.gmailBody,
+});
+
+const cvHref = contact.cvUrl ? withBase(`/${contact.cvUrl}`) : undefined;
+---
+
+<section id="contacto" class="section section--bordered container">
+  <div class="contact-card">
+    <div class="contact-card__copy">
+      <p class="section-kicker">Contacto directo</p>
+      <h2 class="contact-card__title">{contact.headline}</h2>
+      <p class="contact-card__text">{contact.description}</p>
+      <p class="contact-card__availability">{contact.availability}</p>
+    </div>
+
+    <div class="contact-card__actions">
+      <a
+        class="button button--primary"
+        href={gmailUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Mail size={16} aria-hidden="true" />
+        <span>Escríbeme por Gmail</span>
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+
+      {cvHref && (
+        <a class="button button--outline" href={cvHref} download>
+          <Download size={16} aria-hidden="true" />
+          <span>Descargar CV</span>
+        </a>
+      )}
+    </div>
+  </div>
+</section>

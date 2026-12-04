@@ -1,0 +1,31 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado usa [SemVer](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+## [0.7.0] - 2026-12-03
+
+### Agregado
+
+- Página `/experiencia/` con búsqueda y sección de formación.
+- Página `/cv/` generada desde los JSON y script `pnpm cv:pdf` para producir el PDF con Chrome headless.
+- Filtros por categoría, búsqueda de proyectos y galería con lightbox en las fichas de proyecto.
+- Menú móvil, cambio de tema claro/oscuro y enlace de Gmail con asunto y cuerpo precargados.
+- Metadatos por página: título, descripción, canonical, Open Graph y Twitter Card.
+- Workflows de CI para pull requests y de despliegue a GitHub Pages desde `main`.
+
+### Cambiado
+
+- El sitio pasa de Vite + React + Tailwind a Astro + TypeScript + React con CSS propio.
+- Las rutas dejan de usar hashes y pasan a rutas limpias bajo `/portfolio/`.
+- El contenido se divide en seis JSON validados con Zod.
+- Las imágenes de proyecto se organizan por slug y se optimizan en la build.
+- Las fuentes se sirven localmente en WOFF2, sin Google Fonts.
+- El CV y su foto quedan en una sola ubicación y se generan desde los datos.
+- El enlace de LinkedIn apunta al perfil actualizado.
+
+### Eliminado
+
+- Tailwind, `motion`, la configuración de Cloudflare y las rutas por hash.
+- Duplicados de portadas y copias repetidas del retrato y del PDF.
