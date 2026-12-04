@@ -4,8 +4,8 @@ El sitio se publica en GitHub Pages desde `main` mediante GitHub Actions. No hay
 
 ## URL y base
 
-- Repositorio: `cristian-encarnacion/portfolio`.
-- URL: `https://cristian-encarnacion.github.io/portfolio/`.
+- Repositorio: `cristiaan-encarnacion/portfolio`.
+- URL: `https://cristiaan-encarnacion.github.io/portfolio/`.
 - Base de Astro: `/portfolio/`.
 
 `astro.config.mjs` fija `site` y `base`. Cualquier enlace o asset interno debe resolverse con `withBase` (`src/lib/url.ts`) o con el componente `Image` de Astro, para que funcione bajo la subruta.
@@ -41,7 +41,7 @@ Permisos: `contents: read`, `pages: write` e `id-token: write`. La concurrencia 
 
 ## Comprobaciones tras publicar
 
-- La home carga en `https://cristian-encarnacion.github.io/portfolio/`.
+- La home carga en `https://cristiaan-encarnacion.github.io/portfolio/`.
 - Las fuentes, imágenes y el favicon cargan desde `/portfolio/`.
 - `/portfolio/proyectos/`, `/portfolio/experiencia/` y `/portfolio/cv/` responden 200.
 - Una URL inexistente devuelve el `404.html` del sitio.

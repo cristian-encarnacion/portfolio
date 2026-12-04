@@ -102,6 +102,19 @@
   gap: 0.25rem;
 }
 
+.hero__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero__metric-label,
+.hero__metric-value,
+.hero__metric-context {
+  display: block;
+  margin: 0;
+}
+
 .hero__metric-label {
   color: var(--color-text-soft);
   font-size: var(--text-sm);
@@ -219,6 +232,14 @@
 
 .skills-item:last-child {
   border-bottom: 0;
+}
+
+.skills-item > div,
+.skills-item__name,
+.skills-item__focus,
+.skills-item__level {
+  display: block;
+  margin: 0;
 }
 
 .skills-item__name {

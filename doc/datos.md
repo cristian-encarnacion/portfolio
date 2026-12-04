@@ -31,7 +31,7 @@ Los tipos (`Profile`, `Project`, `Experience`, etc.) se derivan con `z.infer`. S
 - En proyectos, `cover` y `gallery[].file` guardan solo el nombre del archivo; la ruta se resuelve desde `src/assets/proyectos/<id>/`.
 - `cover: null` indica que el proyecto no tiene imágenes y se muestra un marcador.
 - No se guardan rutas absolutas ni URLs de imágenes en los JSON.
-- `contact.cvUrl` es relativa a la raíz del sitio (`cv/cristian-encarnacion-cv.pdf`); la página la resuelve con `withBase`.
+- `contact.cvUrl` es relativa a la raíz del sitio (`cv/cristiaan-encarnacion-cv.pdf`); la página la resuelve con `withBase`.
 
 ## Añadir un proyecto
 
