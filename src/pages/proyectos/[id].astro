@@ -47,7 +47,7 @@ const ogImage = images[0]?.src;
 const inquiryUrl = buildGmailComposeUrl({
   to: contact.email,
   subject: `Consulta sobre el proyecto: ${project.title}`,
-  body: `Hola Cristiaan, vi los detalles de "${project.title}" en tu portfolio y me gustaría conversar contigo sobre un proyecto o colaboración...`,
+  body: `Hola Cristian, vi los detalles de "${project.title}" en tu portfolio y me gustaría conversar contigo sobre un proyecto o colaboración...`,
 });
 ---
 
@@ -92,10 +92,12 @@ const inquiryUrl = buildGmailComposeUrl({
             {project.year} · {project.category}
           </p>
         </div>
-        <div class="project-detail__aside-block">
-          <p class="project-detail__label">Stack</p>
-          <p class="project-detail__value">{project.stack.join(' · ')}</p>
-        </div>
+        {project.stack && project.stack.length > 0 && (
+          <div class="project-detail__aside-block">
+            <p class="project-detail__label">Stack</p>
+            <p class="project-detail__value">{project.stack.join(' · ')}</p>
+          </div>
+        )}
       </aside>
 
       <div class="project-detail__content">

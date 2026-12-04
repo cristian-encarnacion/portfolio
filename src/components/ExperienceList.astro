@@ -33,12 +33,16 @@ const items = experience.filter((item) => item.featured);
         <div class="experience-item__body">
           <h3 class="experience-item__role">{item.role}</h3>
           <p class="experience-item__summary">{item.summary}</p>
-          <ul class="experience-item__achievements">
-            {item.achievements.map((achievement) => (
-              <li>{achievement}</li>
-            ))}
-          </ul>
-          <p class="experience-item__stack">{item.stack.join(' · ')}</p>
+          {item.achievements && item.achievements.length > 0 && (
+            <ul class="experience-item__achievements">
+              {item.achievements.map((achievement) => (
+                <li>{achievement}</li>
+              ))}
+            </ul>
+          )}
+          {item.stack && item.stack.length > 0 && (
+            <p class="experience-item__stack">{item.stack.join(' · ')}</p>
+          )}
         </div>
       </article>
     ))}

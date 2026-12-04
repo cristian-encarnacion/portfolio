@@ -16,8 +16,8 @@ export default function ExperienceExplorer({ items }: { items: Experience[] }) {
         item.location,
         item.period,
         item.summary,
-        item.achievements.join(' '),
-        item.stack.join(' '),
+        item.achievements?.join(' ') ?? '',
+        item.stack?.join(' ') ?? '',
       ]
         .join(' ')
         .toLowerCase()
@@ -79,12 +79,16 @@ export default function ExperienceExplorer({ items }: { items: Experience[] }) {
               <div className="experience-item__body">
                 <h2 className="experience-item__role">{item.role}</h2>
                 <p className="experience-item__summary">{item.summary}</p>
-                <ul className="experience-item__achievements">
-                  {item.achievements.map((achievement) => (
-                    <li key={achievement}>{achievement}</li>
-                  ))}
-                </ul>
-                <p className="experience-item__stack">{item.stack.join(' · ')}</p>
+                {item.achievements && item.achievements.length > 0 && (
+                  <ul className="experience-item__achievements">
+                    {item.achievements.map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.stack && item.stack.length > 0 && (
+                  <p className="experience-item__stack">{item.stack.join(' · ')}</p>
+                )}
               </div>
             </article>
           ))}

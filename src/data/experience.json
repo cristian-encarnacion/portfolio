@@ -6,18 +6,8 @@
     "company": "Alcaldía del Distrito Nacional",
     "location": "Distrito Nacional, República Dominicana · Presencial",
     "summary": "Diseño y mantengo aplicaciones internas, optimizando procesos administrativos y la eficiencia operativa de distintas áreas municipales.",
-    "achievements": [
-      "Desarrollo de sistemas de atención ciudadana y gestión institucional como ADN Te Cuida y Centro de Gestión de Servicios.",
-      "Digitalización de flujos internos, emisión de documentos oficiales y enrutamiento de solicitudes por dirección responsable."
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Node.js",
-      "PHP",
-      "Laravel",
-      "MySQL"
-    ],
+    "achievements": [],
+    "stack": [],
     "featured": true
   },
   {
@@ -27,18 +17,8 @@
     "company": "Freelance",
     "location": "Santo Domingo, República Dominicana",
     "summary": "Desarrollo software a medida para distintos clientes y aplicaciones internas, liderando el ciclo completo: desde el diseño de la solución hasta su despliegue.",
-    "achievements": [
-      "Construcción integral de plataformas web, aplicaciones móviles (React Native / Expo) y herramientas de escritorio (Electron).",
-      "Diseño de interfaces en Figma, arquitectura de APIs en Node.js / Express / Python y despliegue en contenedores con Docker."
-    ],
-    "stack": [
-      "React",
-      "Astro",
-      "Node.js",
-      "Express",
-      "React Native",
-      "Docker"
-    ],
+    "achievements": [],
+    "stack": [],
     "featured": true
   }
 ]

@@ -22,12 +22,12 @@ const featuredProjects = projects.filter((project) => project.featured);
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              github.com/cristiaan-encarnacion
+              github.com/cristian-encarnacion
             </a>
           </li>
           <li>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/cristiaan-encarnacion-8hbw
+              linkedin.com/in/cristian-encarnacion-8hbw
             </a>
           </li>
         </ul>
@@ -60,16 +60,20 @@ const featuredProjects = projects.filter((project) => project.featured);
             </div>
             <p class="cv__entry-sub">{item.company} · {item.location}</p>
             <p class="cv__text">{item.summary}</p>
-            <ul class="cv__list">
-              {item.achievements.map((achievement) => (
-                <li>{achievement}</li>
-              ))}
-            </ul>
-            <div class="cv__tags">
-              {item.stack.map((tech) => (
-                <span class="cv__tag">{tech}</span>
-              ))}
-            </div>
+            {item.achievements && item.achievements.length > 0 && (
+              <ul class="cv__list">
+                {item.achievements.map((achievement) => (
+                  <li>{achievement}</li>
+                ))}
+              </ul>
+            )}
+            {item.stack && item.stack.length > 0 && (
+              <div class="cv__tags">
+                {item.stack.map((tech) => (
+                  <span class="cv__tag">{tech}</span>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -86,11 +90,13 @@ const featuredProjects = projects.filter((project) => project.featured);
             </div>
             <p class="cv__entry-sub">{project.clientOrContext}</p>
             <p class="cv__text">{project.summary}</p>
-            <div class="cv__tags">
-              {project.stack.map((tech) => (
-                <span class="cv__tag">{tech}</span>
-              ))}
-            </div>
+            {project.stack && project.stack.length > 0 && (
+              <div class="cv__tags">
+                {project.stack.map((tech) => (
+                  <span class="cv__tag">{tech}</span>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </div>

@@ -11,12 +11,6 @@
     "challenge": "Los reportes llegaban separados por canal y no había una forma confiable de saber quién los atendía. Sin folio ni clasificación, una solicitud podía quedar sin dueño o repetirse en otra dirección.",
     "solution": "Construí el registro con folio único y una tabla de tipos de opinión. Al guardar un caso, el sistema lo clasifica y lo envía a la dirección correspondiente según el departamento y la sede. La bandeja de entrada, el buzón de salida y los catálogos de direcciones y usuarios se administran desde el mismo panel.",
     "impact": "Mayor trazabilidad en la atención ciudadana y reducción de tiempos de derivación interna entre áreas municipales.",
-    "stack": [
-      "TypeScript",
-      "React",
-      "Node.js",
-      "MySQL"
-    ],
     "cover": "portada.webp",
     "coverAlt": "Interfaz de gestión ciudadana ADN Te Cuida",
     "gallery": [
@@ -70,13 +64,6 @@
     "challenge": "La disponibilidad se manejaba con coordinación manual y los apartados se confirmaban por mensajes. Eso dejaba al cliente sin una respuesta clara y al equipo sin un registro único de cada unidad.",
     "solution": "Implementé un catálogo con filtros y un estado de disponibilidad que cambia cuando se aparta una unidad. El alta de apartado y la solicitud de alquiler siguen un recorrido común, con la información guardada en MySQL.",
     "impact": "Experiencia directa y ordenada para captar inquilinos y formalizar apartados desde cualquier dispositivo.",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "MySQL"
-    ],
     "cover": null,
     "coverAlt": "Sin imágenes",
     "gallery": [],
@@ -94,13 +81,6 @@
     "challenge": "Cada certificación se redactaba a mano y el solicitante esperaba a que Recursos Humanos revisara los datos. El proceso consumía tiempo y dejaba poca constancia de lo emitido.",
     "solution": "Conecté el formulario con los registros internos de la institución. La validación evita documentos incompletos y la plantilla completa los campos automáticamente. El panel muestra qué solicitudes están listas y cuáles necesitan revisión.",
     "impact": "Optimización directa de procesos internos de Recursos Humanos y reducción de carga operativa manual.",
-    "stack": [
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "HTML",
-      "CSS"
-    ],
     "cover": "portada.webp",
     "coverAlt": "Centro de Gestión de Servicios institucional",
     "gallery": [
@@ -134,13 +114,6 @@
     "challenge": "Los saldos de puntos y los boletos debían seguir siendo consistentes mientras varias personas compraban y canjeaban a la vez. Cualquier desfase entre el pago y el saldo se notaba en la cuenta del usuario.",
     "solution": "Las operaciones de puntos y canjes quedaron bajo control transaccional en MySQL. Redis guarda las consultas frecuentes de saldos y catálogo para responder rápido sin leer la base en cada pantalla. La interfaz en React muestra el historial de movimientos y el estado de cada sorteo.",
     "impact": "Flujo fluido de fidelización con control seguro de balances y canjes.",
-    "stack": [
-      "React",
-      "Node.js",
-      "Express",
-      "Redis",
-      "MySQL"
-    ],
     "cover": "portada.webp",
     "coverAlt": "Sistema de recompensas EcashLottery",
     "gallery": [
@@ -179,12 +152,6 @@
     "challenge": "La información oficial está dispersa y usa un lenguaje denso. Quien aplica por primera vez no sabe por dónde empezar ni qué formulario le corresponde.",
     "solution": "Armé la estructura con Astro y separé el contenido por tipo de visa y por formulario. La navegación directa a cada guía acorta la búsqueda, y el diseño de lectura móvil mantiene los pasos visibles. El cuestionario de calificación recoge los datos personales antes de pasar al formulario.",
     "impact": "Acceso inmediato a guías claras con tiempos de carga mínimos y excelente legibilidad.",
-    "stack": [
-      "Astro",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
     "cover": "portada.webp",
     "coverAlt": "Portal de guías Visas United States",
     "gallery": [
@@ -228,11 +195,6 @@
     "challenge": "Un hábito diario se abandona cuando la app pide demasiadas decisiones. Había que evitar que el usuario configurara cada ventana antes de empezar y darle una guía clara desde el primer día.",
     "solution": "Construí la interfaz con React Native y Expo y dejé el seguimiento en una sola pantalla. Las etapas y las ventanas se explican en el momento en que se usan, y el temporizador muestra el tiempo restante sin salir de la pantalla.",
     "impact": "Experiencia móvil fluida y sin fricciones para mantener constancia en las rutinas.",
-    "stack": [
-      "React Native",
-      "Expo",
-      "TypeScript"
-    ],
     "cover": null,
     "coverAlt": "Sin imágenes",
     "gallery": [],
@@ -250,12 +212,6 @@
     "challenge": "Los registros estaban repartidos entre Excel y papel. Alguien de la directiva tenía que cruzar los datos para saber quién debía una cuota o en qué acta se aprobó una decisión.",
     "solution": "Modelé socios, cuotas y actas en MySQL y expuse los módulos a través de una API en Express. El panel en React permite dar de alta vecinos, registrar pagos y consultar los reportes ordenados.",
     "impact": "Mejor organización comunitaria y acceso centralizado a la información administrativa.",
-    "stack": [
-      "React",
-      "Node.js",
-      "Express",
-      "MySQL"
-    ],
     "cover": null,
     "coverAlt": "Sin imágenes",
     "gallery": [],
@@ -273,12 +229,6 @@
     "challenge": "Los pedidos se enviaban por correo o chat y se perdía el rastro de quién los aprobó. No había una vista común para saber qué estaba pendiente en cada departamento.",
     "solution": "Definí estados y transiciones para cada ticket y registré cada cambio en un historial. Laravel gestiona las reglas de aprobación, MySQL guarda el responsable y el área, y React muestra el listado filtrado por estado.",
     "impact": "Mayor visibilidad operativa y control ágil sobre solicitudes de compras y suministros.",
-    "stack": [
-      "TypeScript",
-      "React",
-      "Laravel",
-      "MySQL"
-    ],
     "cover": null,
     "coverAlt": "Sin imágenes",
     "gallery": [],
@@ -296,12 +246,6 @@
     "challenge": "Los prestamistas independientes seguían los cobros en papel o hojas de cálculo, sin una vista clara de quién debe, cuánto y cuándo paga. Los datos personales y los contratos quedaban expuestos y la herramienta tenía que funcionar incluso sin conexión.",
     "solution": "Construí la app con React Native y Expo sobre una base SQLite local. Separé el cálculo de cuotas, mora y abonos en un módulo de dominio puro y cubrí los casos límite con pruebas automáticas. Los datos se cifran con AES-GCM y la clave maestra solo se desenvolve en memoria durante la sesión; los respaldos son ZIP cifrados que se restauran sin red. Cada pago genera una versión nueva del contrato sin borrar la anterior.",
     "impact": "Control claro de la cartera desde el celular, sin conexión y con datos, contratos y evidencias cifrados.",
-    "stack": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "SQLite"
-    ],
     "cover": "portada.webp",
     "coverAlt": "Portada de CobroYa con el resumen de cobros",
     "gallery": [

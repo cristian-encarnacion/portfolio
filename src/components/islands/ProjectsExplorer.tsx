@@ -28,7 +28,7 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectCard[]
         project.category,
         project.clientOrContext,
         project.summary,
-        project.stack.join(' '),
+        project.stack?.join(' ') ?? '',
         project.year,
       ]
         .join(' ')

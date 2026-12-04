@@ -1,36 +1,32 @@
 {
-  "name": "Cristiaan Encarnacion",
-  "shortName": "Cristiaan Encarnacion",
+  "name": "Cristian Encarnacion",
+  "shortName": "Cristian Encarnacion",
   "kicker": "Software Engineer · Full Stack Developer",
-  "headline": "Hola, me llamo Cristiaan Encarnacion.",
+  "headline": "Hola, me llamo Cristian Encarnacion.",
   "bio": "Ingeniero de software full-stack. Diseño y desarrollo aplicaciones web y móviles de punta a punta para el sector público y clientes privados.",
   "availabilityBadge": "Disponible para proyectos y equipos",
   "location": "Santo Domingo, República Dominicana",
   "email": "cristianjosue0610@gmail.com",
-  "github": "https://github.com/cristiaan-encarnacion",
-  "linkedin": "https://www.linkedin.com/in/cristiaan-encarnacion-8hbw",
+  "github": "https://github.com/cristian-encarnacion",
+  "linkedin": "https://www.linkedin.com/in/cristian-encarnacion-8hbw",
   "heroImage": "logo.webp",
-  "heroImageAlt": "Retrato en blanco y negro de Cristiaan Encarnacion",
+  "heroImageAlt": "Retrato en blanco y negro de Cristian Encarnacion",
   "metrics": [
     {
       "value": "4+",
-      "label": "Años de experiencia",
-      "context": "Desarrollo web y software a medida"
+      "label": "Años de experiencia"
     },
     {
       "value": "9",
-      "label": "Proyectos destacados",
-      "context": "Sector público y clientes privados"
+      "label": "Proyectos destacados"
     },
     {
       "value": "5",
-      "label": "Áreas técnicas",
-      "context": "Frontend, Backend, Móvil, Datos e Infra"
+      "label": "Áreas técnicas"
     },
     {
       "value": "100%",
-      "label": "Ciclo completo",
-      "context": "Desde el diseño hasta el despliegue"
+      "label": "Ciclo completo"
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Portfolio
 
-Portfolio profesional de Cristiaan Encarnacion. Sitio estático con Astro, TypeScript y React, CSS propio y despliegue en GitHub Pages.
+Portfolio profesional de Cristian Encarnacion. Sitio estático con Astro, TypeScript y React, CSS propio y despliegue en GitHub Pages.
 
-**Sitio:** https://cristiaan-encarnacion.github.io/portfolio/
+**Sitio:** https://cristian-encarnacion.github.io/portfolio/
 
 ## Stack
 
@@ -45,7 +45,7 @@ pnpm build
 pnpm cv:pdf
 ```
 
-Requiere Google Chrome o Chromium. El resultado queda en `public/cv/cristiaan-encarnacion-cv.pdf`. Ver [doc/cv.md](doc/cv.md).
+Requiere Google Chrome o Chromium. El resultado queda en `public/cv/cristian-encarnacion-cv.pdf`. Ver [doc/cv.md](doc/cv.md).
 
 ## Estructura
 
@@ -68,4 +68,4 @@ Cada push a `main` publica en GitHub Pages mediante `.github/workflows/deploy.ym
 
 ## Licencia
 
-© Cristiaan Encarnacion. Todos los derechos reservados.
+© Cristian Encarnacion. Todos los derechos reservados.

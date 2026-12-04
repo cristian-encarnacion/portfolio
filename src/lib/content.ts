@@ -12,7 +12,7 @@ const nonEmpty = z.string().min(1);
 const metricSchema = z.object({
   value: nonEmpty,
   label: nonEmpty,
-  context: nonEmpty,
+  context: z.string().optional(),
 });
 
 const profileSchema = z.object({
@@ -63,7 +63,7 @@ const projectSchema = z.object({
   challenge: nonEmpty,
   solution: nonEmpty,
   impact: nonEmpty,
-  stack: z.array(nonEmpty).min(1),
+  stack: z.array(nonEmpty).optional(),
   cover: nonEmpty.nullable(),
   coverAlt: nonEmpty,
   gallery: z.array(galleryItemSchema),
@@ -77,8 +77,8 @@ const experienceSchema = z.object({
   company: nonEmpty,
   location: nonEmpty,
   summary: nonEmpty,
-  achievements: z.array(nonEmpty).min(1),
-  stack: z.array(nonEmpty).min(1),
+  achievements: z.array(nonEmpty).optional(),
+  stack: z.array(nonEmpty).optional(),
   featured: z.boolean(),
 });
 

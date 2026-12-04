@@ -25,7 +25,7 @@ El script `scripts/generar-cv.mjs`:
 1. Comprueba que existe `dist/cv/index.html`.
 2. Levanta un servidor estático local para `dist/` bajo `/portfolio/`.
 3. Abre `/portfolio/cv/` con Chrome headless y escribe el PDF.
-4. Guarda el resultado en `public/cv/cristiaan-encarnacion-cv.pdf` y lo copia a `dist/cv/`.
+4. Guarda el resultado en `public/cv/cristian-encarnacion-cv.pdf` y lo copia a `dist/cv/`.
 
 Si el PDF debe volver a generarse sin rebuild, basta con repetir `pnpm cv:pdf`.
 
@@ -37,6 +37,6 @@ Si el PDF debe volver a generarse sin rebuild, basta con repetir `pnpm cv:pdf`.
 
 ## Descarga
 
-`src/data/contact.json` apunta a `cv/cristiaan-encarnacion-cv.pdf`. El botón «Descargar CV» usa `withBase` para resolver la ruta bajo `/portfolio/`.
+`src/data/contact.json` apunta a `cv/cristian-encarnacion-cv.pdf`. El botón «Descargar CV» usa `withBase` para resolver la ruta bajo `/portfolio/`.
 
 El PDF se versiona en `public/cv/` porque GitHub Pages lo sirve con una URL estable y sin pasar por el optimizador de Astro.
