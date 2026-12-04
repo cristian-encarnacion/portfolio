@@ -10,11 +10,11 @@ Migrar el portfolio actual de Vite + React + Tailwind + Cloudflare a un sitio es
 
 ## Decisiones confirmadas
 
-1. **Repositorio y URL:** `https://github.com/cristian-encarnacion/portfolio` → `https://cristian-encarnacion.github.io/portfolio/`, base `/portfolio/`.
+1. **Repositorio y URL:** `https://github.com/cristiaan-encarnacion/portfolio` → `https://cristiaan-encarnacion.github.io/portfolio/`, base `/portfolio/`.
 2. **Rutas limpias:** `/`, `/proyectos`, `/experiencia`, `/proyectos/<slug>` y `/404`. Se elimina el router por hash.
 3. **React solo donde hace falta:** menú móvil, cambio de tema y controles con estado. El resto de secciones se renderiza con Astro.
 4. **CV:** se genera la página `/cv` desde los JSON y el PDF con un script local. Los JSON son la fuente de verdad del contenido.
-5. **Perfil de GitHub:** el enlace de LinkedIn se actualiza al perfil real `https://www.linkedin.com/in/cristian-encarnacion-8hbw`.
+5. **Perfil de GitHub:** el enlace de LinkedIn se actualiza al perfil real `https://www.linkedin.com/in/cristiaan-encarnacion-8hbw`.
 
 ## Estructura objetivo
 
