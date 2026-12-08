@@ -4,6 +4,13 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Sin publicar]
 
+## [0.8.0] - 2026-12-07
+
+### Agregado
+
+- Proyecto QuickLink en el catálogo, con capturas, ficha completa y enlace al sitio de descarga.
+- Enlaces externos opcionales en las fichas de proyecto.
+
 ## [0.7.0] - 2026-12-03
 
 ### Agregado

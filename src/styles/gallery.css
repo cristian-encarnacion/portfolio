@@ -52,6 +52,13 @@
   line-height: 1.65;
 }
 
+.project-detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
 .project-detail__grid {
   display: grid;
   gap: 2.5rem;
