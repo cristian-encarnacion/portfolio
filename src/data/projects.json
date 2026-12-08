@@ -50,7 +50,7 @@
         "caption": "Gestión de la cuenta de superadministrador"
       }
     ],
-    "featured": true
+    "featured": false
   },
   {
     "id": "b2m",
@@ -138,7 +138,7 @@
         "caption": "Detalle de sorteo y premio acumulado"
       }
     ],
-    "featured": true
+    "featured": false
   },
   {
     "id": "visas-united-states",
