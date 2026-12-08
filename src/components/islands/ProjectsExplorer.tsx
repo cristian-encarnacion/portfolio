@@ -50,8 +50,8 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectCard[]
         <div className="section__intro">
           <h1 className="page-title">Todos los proyectos</h1>
           <p className="section__text">
-            Catálogo completo de proyectos web, sistemas de diseño e infraestructura
-            desarrollados para clientes y sector público.
+            Catálogo completo de proyectos web, aplicaciones móviles, software de escritorio
+            y sistemas internos para clientes, sector público y proyectos propios.
           </p>
         </div>
       </div>

@@ -26,6 +26,7 @@ No edites el HTML generado ni `dist/`: se sobrescribe en cada build.
 
 - `profile.github` y `profile.linkedin` se usan en la cabecera, el pie y el CV.
 - El botón de Gmail usa `contact.email`, `gmailSubject` y `gmailBody` mediante `src/lib/gmail.ts`.
+- Cada proyecto puede declarar enlaces externos en `links` (`{ label, href }`), como su sitio, demo o repositorio.
 - Los enlaces externos llevan `rel="noopener noreferrer"`.
 
 ## Imágenes

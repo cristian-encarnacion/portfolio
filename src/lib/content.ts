@@ -51,6 +51,11 @@ const galleryItemSchema = z.object({
   caption: z.string().optional().default(''),
 });
 
+const projectLinkSchema = z.object({
+  label: nonEmpty,
+  href: z.url(),
+});
+
 const projectSchema = z.object({
   id: nonEmpty,
   index: nonEmpty,
@@ -64,6 +69,7 @@ const projectSchema = z.object({
   solution: nonEmpty,
   impact: nonEmpty,
   stack: z.array(nonEmpty).optional(),
+  links: z.array(projectLinkSchema).optional(),
   cover: nonEmpty.nullable(),
   coverAlt: nonEmpty,
   gallery: z.array(galleryItemSchema),
@@ -114,6 +120,7 @@ export type Profile = z.infer<typeof profileSchema>;
 export type SkillItem = z.infer<typeof skillItemSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type GalleryItem = z.infer<typeof galleryItemSchema>;
+export type ProjectLink = z.infer<typeof projectLinkSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;

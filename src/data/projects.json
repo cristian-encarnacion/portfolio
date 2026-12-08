@@ -276,5 +276,40 @@
       }
     ],
     "featured": false
+  },
+  {
+    "id": "quicklink",
+    "index": "10",
+    "title": "QuickLink",
+    "category": "Escritorio",
+    "year": "2026",
+    "clientOrContext": "Producto propio · Linux",
+    "summary": "Gestor de escritorio para importar, organizar y ejecutar archivos .AppImage en Linux sin modificar el original.",
+    "description": "QuickLink convierte los archivos .AppImage en aplicaciones instaladas. Al importar un archivo crea una copia organizada en ~/Applications, extrae nombre, versión e ícono y genera el acceso en el menú, sin mover ni borrar la descarga original. Desde la misma ventana se abren, editan, actualizan y eliminan las apps administradas, con verificación SHA-256, categorías, idioma español/inglés y tema claro/oscuro.",
+    "challenge": "Un AppImage llega como un archivo suelto que hay que hacer ejecutable y recordar dónde quedó. Sin un acceso en el menú ni un registro de versiones, actualizar o limpiar una aplicación implicaba repetir pasos manuales y dejar restos por el sistema.",
+    "solution": "Construí la app con Tauri 2, React y Rust. El núcleo en Rust copia el AppImage a una carpeta administrada, extrae metadatos e íconos y escribe el archivo .desktop; React gestiona la lista, los filtros y los diálogos. La ejecución reintenta sin FUSE 2 cuando hace falta, y la actualización conserva nombre, ícono y categorías. Todo el estado vive en un JSON local con respaldo.",
+    "impact": "Gestión nativa de AppImage en Linux: accesos en el menú, actualizaciones sin perder ajustes y ejecución compatible incluso sin FUSE 2.",
+    "stack": ["Tauri 2", "Rust", "React", "TypeScript"],
+    "links": [
+      {
+        "label": "Sitio y descargas",
+        "href": "https://cristian-encarnacion.github.io/quicklink_website/"
+      }
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Interfaz de QuickLink con la lista de aplicaciones AppImage administradas",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Vista principal de QuickLink en tema oscuro",
+        "caption": "Aplicaciones AppImage administradas desde una sola ventana"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Vista de QuickLink en tema claro",
+        "caption": "Tema claro, filtros por categoría e idioma español/inglés"
+      }
+    ],
+    "featured": true
   }
 ]

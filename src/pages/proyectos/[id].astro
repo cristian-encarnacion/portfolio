@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import ProjectGallery, { type GalleryImage } from '../../components/islands/ProjectGallery';
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react';
 import { getProjectImage } from '../../lib/assets';
 import { contact, profile, projects, type Project } from '../../lib/content';
 import { buildGmailComposeUrl } from '../../lib/gmail';
@@ -76,6 +76,21 @@ const inquiryUrl = buildGmailComposeUrl({
       <p class="section-kicker">{project.clientOrContext}</p>
       <h1 class="project-detail__title">{project.title}</h1>
       <p class="project-detail__summary">{project.summary}</p>
+      {project.links && project.links.length > 0 && (
+        <div class="project-detail__links">
+          {project.links.map((link) => (
+            <a
+              class="button button--outline"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{link.label}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      )}
     </header>
 
     <ProjectGallery images={images} title={project.title} client:load />
