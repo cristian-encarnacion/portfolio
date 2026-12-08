@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { getProjectImage } from '../lib/assets';
+import { featuredProjects } from '../lib/content';
+import { withBase } from '../lib/url';
+---
+
+<section id="proyectos" class="section section--bordered container">
+  <div class="section__header">
+    <div class="section__intro">
+      <h2 class="section__title">Proyectos destacados</h2>
+      <p class="section__text">
+        Selección de trabajos recientes. Entra en cualquier proyecto para ver el caso completo.
+      </p>
+    </div>
+    <a class="button button--outline" href={withBase('/proyectos/')}>
+      <span>Ver todos los proyectos</span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="projects-grid">
+    {featuredProjects.map((project) => {
+      const image = getProjectImage(project.id, project.cover);
+      return (
+        <article class="project-card">
+          <a
+            class="project-card__link"
+            href={withBase(`/proyectos/${project.id}/`)}
+            aria-label={`Ver detalles de ${project.title}`}
+          >
+            <div class="project-card__media">
+              {image ? (
+                <Image
+                  src={image}
+                  alt={project.coverAlt}
+                  widths={[480, 800]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  class="project-card__image"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="project-card__fallback" role="img" aria-label={project.coverAlt}>
+                  <span>Sin imágenes</span>
+                </div>
+              )}
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta mono">
+                <span>{project.index}</span>
+                <span aria-hidden="true">·</span>
+                <span>{project.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>{project.year}</span>
+              </div>
+              <h3 class="project-card__title">{project.title}</h3>
+              <p class="project-card__summary">{project.summary}</p>
+              <span class="project-card__cta">
+                Ver caso
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>

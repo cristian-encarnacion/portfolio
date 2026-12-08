@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import ProjectGallery, { type GalleryImage } from '../../components/islands/ProjectGallery';
+import { ArrowLeft, Mail } from 'lucide-react';
+import { getProjectImage } from '../../lib/assets';
+import { contact, profile, projects, type Project } from '../../lib/content';
+import { buildGmailComposeUrl } from '../../lib/gmail';
+import { withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const galleryFiles =
+  project.gallery.length > 0
+    ? project.gallery
+    : project.cover
+      ? [{ file: project.cover, alt: project.coverAlt, caption: '' }]
+      : [];
+
+const images: GalleryImage[] = galleryFiles.flatMap((item) => {
+  const image = getProjectImage(project.id, item.file);
+  if (!image) return [];
+  return [
+    {
+      src: image.src,
+      alt: item.alt,
+      caption: item.caption,
+      width: image.width,
+      height: image.height,
+    },
+  ];
+});
+
+const ogImage = images[0]?.src;
+
+const inquiryUrl = buildGmailComposeUrl({
+  to: contact.email,
+  subject: `Consulta sobre el proyecto: ${project.title}`,
+  body: `Hola Cristian, vi los detalles de "${project.title}" en tu portfolio y me gustaría conversar contigo sobre un proyecto o colaboración...`,
+});
+---
+
+<BaseLayout
+  title={`${project.title} — ${profile.shortName}`}
+  description={project.summary}
+  image={ogImage}
+  type="article"
+>
+  <article class="project-detail container">
+    <div class="project-detail__top">
+      <a class="back-link" href={withBase('/proyectos/')}>
+        <ArrowLeft size={14} aria-hidden="true" />
+        <span>Todos los proyectos</span>
+      </a>
+      <p class="project-detail__meta mono">
+        <span>{project.index}</span>
+        <span aria-hidden="true">·</span>
+        <span>{project.category}</span>
+        <span aria-hidden="true">·</span>
+        <span>{project.year}</span>
+      </p>
+    </div>
+
+    <header class="project-detail__header">
+      <p class="section-kicker">{project.clientOrContext}</p>
+      <h1 class="project-detail__title">{project.title}</h1>
+      <p class="project-detail__summary">{project.summary}</p>
+    </header>
+
+    <ProjectGallery images={images} title={project.title} client:load />
+
+    <div class="project-detail__grid">
+      <aside class="project-detail__aside">
+        <div>
+          <p class="project-detail__label">Impacto</p>
+          <p class="project-detail__impact">{project.impact}</p>
+        </div>
+        <div class="project-detail__aside-block">
+          <p class="project-detail__label">Año y categoría</p>
+          <p class="project-detail__value mono">
+            {project.year} · {project.category}
+          </p>
+        </div>
+        {project.stack && project.stack.length > 0 && (
+          <div class="project-detail__aside-block">
+            <p class="project-detail__label">Stack</p>
+            <p class="project-detail__value">{project.stack.join(' · ')}</p>
+          </div>
+        )}
+      </aside>
+
+      <div class="project-detail__content">
+        <div>
+          <h2 class="project-detail__heading">Descripción general</h2>
+          <p class="project-detail__text">{project.description}</p>
+        </div>
+
+        <div class="project-detail__block">
+          <h3 class="project-detail__subheading">El reto</h3>
+          <p class="project-detail__text">{project.challenge}</p>
+        </div>
+
+        <div class="project-detail__block">
+          <h3 class="project-detail__subheading">La solución</h3>
+          <p class="project-detail__text">{project.solution}</p>
+        </div>
+
+        <div class="project-detail__cta">
+          <div>
+            <p class="project-detail__cta-title">¿Necesitas un desarrollo similar?</p>
+            <p class="project-detail__cta-text">
+              Conversemos directamente sobre alcance, tiempos y arquitectura.
+            </p>
+          </div>
+          <a
+            class="button button--primary"
+            href={inquiryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Mail size={15} aria-hidden="true" />
+            <span>Escríbeme por Gmail</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <ContactSection />
+</BaseLayout>

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "frontend",
+    "category": "Frontend",
+    "description": "Interfaces modernas, rápidas y accesibles enfocadas en la experiencia del usuario.",
+    "featured": true,
+    "items": [
+      {
+        "name": "HTML & CSS",
+        "focus": "Maquetación semántica, diseño responsivo y sistemas visuales",
+        "experience": "Core"
+      },
+      {
+        "name": "JavaScript & TypeScript",
+        "focus": "Lógica de interfaz, tipado estricto y arquitectura modular",
+        "experience": "Core"
+      },
+      {
+        "name": "React",
+        "focus": "Aplicaciones interactivas, gestión de estado y componentes reutilizables",
+        "experience": "Principal"
+      },
+      {
+        "name": "Astro",
+        "focus": "Sitios web ultrarrápidos orientados a contenido y rendimiento",
+        "experience": "Web"
+      }
+    ]
+  },
+  {
+    "id": "backend",
+    "category": "Backend",
+    "description": "Arquitectura de servidor, reglas de negocio e integraciones sólidas para producción.",
+    "featured": true,
+    "items": [
+      {
+        "name": "Node.js & Express",
+        "focus": "APIs REST, servicios web y automatización de procesos",
+        "experience": "Principal"
+      },
+      {
+        "name": "PHP & Laravel",
+        "focus": "Sistemas administrativos, portales institucionales y emisión documental",
+        "experience": "Producción"
+      },
+      {
+        "name": "Python",
+        "focus": "Servicios backend, procesamiento de datos y utilidades",
+        "experience": "Versátil"
+      }
+    ]
+  },
+  {
+    "id": "data-infra",
+    "category": "Datos e Infraestructura",
+    "description": "Persistencia confiable, caché de alto rendimiento y entornos reproducibles.",
+    "featured": false,
+    "items": [
+      {
+        "name": "MySQL",
+        "focus": "Modelado relacional, consultas optimizadas e integridad de datos",
+        "experience": "Base de datos"
+      },
+      {
+        "name": "Redis",
+        "focus": "Almacenamiento en caché, colas y rendimiento de sesiones",
+        "experience": "Caché"
+      },
+      {
+        "name": "Docker",
+        "focus": "Contenerización de aplicaciones y despliegues consistentes",
+        "experience": "Despliegue"
+      }
+    ]
+  },
+  {
+    "id": "mobile-tools",
+    "category": "Móvil, Escritorio & Herramientas",
+    "description": "Soluciones multiplataforma y flujo profesional de diseño y control de versiones.",
+    "featured": false,
+    "items": [
+      {
+        "name": "React Native & Expo",
+        "focus": "Aplicaciones móviles multiplataforma para iOS y Android",
+        "experience": "Móvil"
+      },
+      {
+        "name": "Electron",
+        "focus": "Aplicaciones de escritorio multiplataforma con tecnologías web",
+        "experience": "Escritorio"
+      },
+      {
+        "name": "Git & Figma",
+        "focus": "Control de versiones, colaboración y diseño de interfaces",
+        "experience": "Flujo diario"
+      }
+    ]
+  }
+]

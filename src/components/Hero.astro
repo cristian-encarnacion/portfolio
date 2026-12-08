@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { heroImage } from '../lib/assets';
+import { profile } from '../lib/content';
+import { withBase } from '../lib/url';
+---
+
+<section id="inicio" class="hero container">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker">{profile.kicker}</p>
+      <h1 class="hero__title">{profile.headline}</h1>
+      <p class="hero__bio">{profile.bio}</p>
+
+      <div class="hero__actions">
+        <a class="button button--primary" href={withBase('/proyectos/')}>
+          <span>Ver proyectos</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+        <a
+          class="link-inline"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__portrait">
+      <Image
+        src={heroImage}
+        alt={profile.heroImageAlt}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="hero__image"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__meta">
+        <span>{profile.location}</span>
+        <span>{profile.availabilityBadge}</span>
+      </div>
+    </div>
+  </div>
+
+  <dl class="hero__metrics">
+    {profile.metrics.map((metric) => (
+      <div class="hero__metric">
+        <dd class="hero__metric-value mono">{metric.value}</dd>
+        <dt class="hero__metric-label">{metric.label}</dt>
+        <dd class="hero__metric-context">{metric.context}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,0 +1,53 @@
+---
+import { contact, profile } from '../lib/content';
+import { buildGmailComposeUrl } from '../lib/gmail';
+import { navLinks } from '../lib/nav';
+import { isActive, stripBase, withBase } from '../lib/url';
+import ThemeToggle from './islands/ThemeToggle';
+import MobileMenu from './islands/MobileMenu';
+
+const gmailUrl = buildGmailComposeUrl({
+  to: contact.email,
+  subject: contact.gmailSubject,
+  body: contact.gmailBody,
+});
+
+const current = stripBase(Astro.url.pathname);
+const links = navLinks.map((link) => ({
+  label: link.label,
+  href: withBase(link.href),
+  active: isActive(current, link.href),
+}));
+const contactHref = `${withBase('/')}#contacto`;
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href={withBase('/')}>{profile.shortName}</a>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      {links.map((link) => (
+        <a
+          class:list={['site-nav__link', { 'is-active': link.active }]}
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <ThemeToggle client:load />
+      <a
+        class="button button--primary header-cta"
+        href={gmailUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escribir por Gmail
+      </a>
+      <MobileMenu client:load links={links} gmailUrl={gmailUrl} contactHref={contactHref} />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "exp-adn",
+    "period": "Oct. 2024 — May. 2026",
+    "role": "Software Engineer",
+    "company": "Alcaldía del Distrito Nacional",
+    "location": "Distrito Nacional, República Dominicana · Presencial",
+    "summary": "Diseño y mantengo aplicaciones internas, optimizando procesos administrativos y la eficiencia operativa de distintas áreas municipales.",
+    "achievements": [],
+    "stack": [],
+    "featured": true
+  },
+  {
+    "id": "exp-freelance",
+    "period": "Abr. 2022 — Presente",
+    "role": "Freelance Full Stack Developer",
+    "company": "Freelance",
+    "location": "Santo Domingo, República Dominicana",
+    "summary": "Desarrollo software a medida para distintos clientes y aplicaciones internas, liderando el ciclo completo: desde el diseño de la solución hasta su despliegue.",
+    "achievements": [],
+    "stack": [],
+    "featured": true
+  }
+]
