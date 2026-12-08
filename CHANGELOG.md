@@ -4,6 +4,12 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Sin publicar]
 
+## [0.8.1] - 2026-12-07
+
+### Cambiado
+
+- QuickLink queda como único proyecto destacado en la home y en el CV.
+
 ## [0.8.0] - 2026-12-07
 
 ### Agregado
