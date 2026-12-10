@@ -96,6 +96,10 @@ function createStaticServer() {
   });
 }
 
+function isHarmlessChromeNoise(line) {
+  return /mime_util_xdg\.cc.*Invalid mime\.cache/i.test(line);
+}
+
 async function generatePdf(chrome) {
   const args = [
     '--headless=new',
@@ -109,7 +113,14 @@ async function generatePdf(chrome) {
   ];
 
   await new Promise((resolve, reject) => {
-    const child = spawn(chrome, args, { stdio: 'inherit' });
+    const child = spawn(chrome, args, { stdio: ['ignore', 'inherit', 'pipe'] });
+    child.stderr.on('data', (chunk) => {
+      const lines = chunk.toString().split('\n');
+      const filtered = lines.filter((line) => line && !isHarmlessChromeNoise(line));
+      if (filtered.length > 0) {
+        process.stderr.write(filtered.join('\n') + '\n');
+      }
+    });
     child.on('error', reject);
     child.on('exit', (code) => {
       if (code === 0) resolve();
