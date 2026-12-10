@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { heroImage } from '../lib/assets';
-import { profile } from '../lib/content';
+import { profile, siteMetrics } from '../lib/content';
 import { withBase } from '../lib/url';
 ---
 
@@ -49,11 +49,10 @@ import { withBase } from '../lib/url';
   </div>
 
   <dl class="hero__metrics">
-    {profile.metrics.map((metric) => (
+    {siteMetrics.map((metric) => (
       <div class="hero__metric">
         <dd class="hero__metric-value mono">{metric.value}</dd>
         <dt class="hero__metric-label">{metric.label}</dt>
-        <dd class="hero__metric-context">{metric.context}</dd>
       </div>
     ))}
   </dl>

@@ -5,7 +5,6 @@ import retrato from '../assets/imagenes/retrato-cv.jpg';
 import { education, experience, profile, projects, skills } from '../lib/content';
 import '../styles/cv.css';
 
-const featuredProjects = projects.filter((project) => project.featured);
 ---
 
 <BaseLayout
@@ -19,17 +18,10 @@ const featuredProjects = projects.filter((project) => project.featured);
         <p class="cv__role">{profile.kicker}</p>
         <ul class="cv__contact">
           <li>{profile.location}</li>
-          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              github.com/cristian-encarnacion
-            </a>
-          </li>
-          <li>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/cristian-encarnacion-8hbw
-            </a>
-          </li>
+          <li>809-271-9505</li>
+          <li>cristianjosue0610@gmail.com</li>
+          <li>github: cristian-encarnacion</li>
+          <li>linkedin: cristian-encarnacion-8hbw</li>
         </ul>
       </div>
       <Image
@@ -67,36 +59,21 @@ const featuredProjects = projects.filter((project) => project.featured);
                 ))}
               </ul>
             )}
-            {item.stack && item.stack.length > 0 && (
-              <div class="cv__tags">
-                {item.stack.map((tech) => (
-                  <span class="cv__tag">{tech}</span>
-                ))}
-              </div>
-            )}
           </article>
         ))}
       </div>
     </section>
 
     <section class="cv__section">
-      <h2>Proyectos destacados</h2>
+      <h2>Formación académica</h2>
       <div class="cv__section-body">
-        {featuredProjects.map((project) => (
+        {education.map((item) => (
           <article class="cv__entry">
             <div class="cv__entry-header">
-              <h3 class="cv__entry-title">{project.title}</h3>
-              <p class="cv__entry-meta">{project.year} · {project.category}</p>
+              <h3 class="cv__entry-title">{item.degree}</h3>
+              <p class="cv__entry-meta">{item.status}</p>
             </div>
-            <p class="cv__entry-sub">{project.clientOrContext}</p>
-            <p class="cv__text">{project.summary}</p>
-            {project.stack && project.stack.length > 0 && (
-              <div class="cv__tags">
-                {project.stack.map((tech) => (
-                  <span class="cv__tag">{tech}</span>
-                ))}
-              </div>
-            )}
+            <p class="cv__entry-sub">{item.institution}</p>
           </article>
         ))}
       </div>
@@ -114,15 +91,16 @@ const featuredProjects = projects.filter((project) => project.featured);
     </section>
 
     <section class="cv__section">
-      <h2>Formación académica</h2>
+      <h2>Proyectos</h2>
       <div class="cv__section-body">
-        {education.map((item) => (
+        {projects.map((project) => (
           <article class="cv__entry">
             <div class="cv__entry-header">
-              <h3 class="cv__entry-title">{item.degree}</h3>
-              <p class="cv__entry-meta">{item.status}</p>
+              <h3 class="cv__entry-title">{project.title}</h3>
+              <p class="cv__entry-meta">{project.year} · {project.category}</p>
             </div>
-            <p class="cv__entry-sub">{item.institution}</p>
+            <p class="cv__entry-sub">{project.clientOrContext}</p>
+            <p class="cv__text">{project.summary}</p>
           </article>
         ))}
       </div>

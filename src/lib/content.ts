@@ -105,15 +105,67 @@ const contactSchema = z.object({
   cvUrl: nonEmpty.optional(),
 });
 
+const monthMap: Record<string, number> = {
+  ene: 0,
+  abr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  ago: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dic: 11,
+};
+
+function parsePeriodStart(period: string): number {
+  // Examples: "Oct. 2024 — May. 2026", "Abr. 2022 — Presente"
+  const match = period.match(/([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\.?\s+(\d{4})/);
+  if (!match) return Number.MAX_SAFE_INTEGER;
+  const monthKey = match[1].slice(0, 3).toLowerCase();
+  const month = monthMap[monthKey] ?? 0;
+  const year = Number(match[2]);
+  return year * 12 + month;
+}
+
 export const profile = profileSchema.parse(profileJson);
 export const skills = z.array(skillGroupSchema).min(1).parse(skillsJson);
 export const projects = z.array(projectSchema).min(1).parse(projectsJson);
-export const experience = z.array(experienceSchema).min(1).parse(experienceJson);
+export const experience = z
+  .array(experienceSchema)
+  .min(1)
+  .parse(experienceJson)
+  .slice()
+  .sort((a, b) => parsePeriodStart(a.period) - parsePeriodStart(b.period));
 export const education = z.array(educationSchema).min(1).parse(educationJson);
 export const contact = contactSchema.parse(contactJson);
 
 export const featuredProjects = projects.filter((project) => project.featured);
 export const featuredSkills = skills.filter((group) => group.featured);
+
+const earliestExperienceStart = Math.min(...experience.map((item) => parsePeriodStart(item.period)));
+const now = new Date();
+const nowMonths = now.getFullYear() * 12 + now.getMonth();
+const yearsOfExperience = Math.max(0, nowMonths - earliestExperienceStart) / 12;
+
+export const siteMetrics = [
+  {
+    value: `${Math.floor(yearsOfExperience)}+`,
+    label: 'Años de experiencia',
+  },
+  {
+    value: String(projects.length),
+    label: 'Proyectos',
+  },
+  {
+    value: String(skills.length),
+    label: 'Áreas técnicas',
+  },
+  {
+    value: '100%',
+    label: 'Ciclo completo',
+  },
+];
 
 export type Metric = z.infer<typeof metricSchema>;
 export type Profile = z.infer<typeof profileSchema>;
