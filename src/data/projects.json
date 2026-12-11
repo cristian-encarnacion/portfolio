@@ -311,5 +311,49 @@
       }
     ],
     "featured": true
+  },
+  {
+    "id": "last-day-on-build",
+    "index": "11",
+    "title": "Last Day on Build",
+    "category": "Web",
+    "year": "2026",
+    "clientOrContext": "Proyecto personal · Fan tool",
+    "summary": "Planificador isométrico para diseñar bases de Last Day on Earth, calcular materiales y validar la construcción.",
+    "description": "Last Day on Build es un editor isométrico para planificar bases de Last Day on Earth: Survival. Permite colocar suelos, paredes, puertas, ventanas, almacenes y estaciones sobre una cuadrícula ampliable, calcular el costo acumulativo de materiales del nivel 1 al 5 y exportar o importar el diseño en JSON. Incluye un modo juego para recorrer la base con movimiento y colisiones.",
+    "challenge": "Planear una base en el juego implica calcular materiales por nivel, respetar límites de colocación y evitar errores que cuestan recursos. Hacerlo a mano o por prueba y error dentro del juego hace lento comparar diseños.",
+    "solution": "Construí el editor con React, TypeScript y Zustand sobre una cuadrícula isométrica con cámara rotatoria. El motor de dominio calcula costos acumulativos, valida reglas de colocación (suelo requerido, colisiones, límites y zonas) y soporta mejora masiva. El estado se persiste en localStorage y el diseño se puede compartir como JSON.",
+    "impact": "Permite diseñar y validar una base antes de construirla en el juego, con el costo total de materiales visible por nivel.",
+    "stack": ["React", "TypeScript", "Vite", "Zustand", "Tailwind CSS"],
+    "cover": "portada.webp",
+    "coverAlt": "Editor isométrico de bases de Last Day on Build",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Vista del constructor isométrico con la cuadrícula de la base",
+        "caption": "Editor isométrico con cuadrícula ampliable y cámara rotatoria"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Constructor con suelos y paredes colocados",
+        "caption": "Colocación de suelos y paredes con validación de reglas"
+      },
+      {
+        "file": "2.webp",
+        "alt": "Base en construcción con piezas y rotación de cámara",
+        "caption": "Edición de estructuras y rotación de la vista"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Modo juego para recorrer la base",
+        "caption": "Modo juego con movimiento y colisiones"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Pantalla principal de gestión de bases",
+        "caption": "Gestión de bases y acceso al constructor"
+      }
+    ],
+    "featured": true
   }
 ]
