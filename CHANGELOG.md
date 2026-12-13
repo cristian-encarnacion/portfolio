@@ -4,6 +4,13 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-12-13
+
+### Agregado
+
+- Proyecto Open With Code en el catálogo, con capturas, ficha completa y enlaces al sitio y al repositorio.
+- Open With Code queda como proyecto destacado en la home y en el CV.
+
 ## [0.9.0] - 2026-12-13
 
 ### Agregado
