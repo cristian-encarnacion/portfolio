@@ -7,7 +7,7 @@ Portfolio profesional de Cristian Encarnacion. Sitio estático con Astro, TypeSc
 ## Stack
 
 - Astro 7 con salida estática y rutas limpias.
-- React 19 solo en las islas interactivas (menú, tema, filtros, búsqueda y galería).
+- React 19 solo en las islas interactivas (menú, tema, habilidades, filtros, búsqueda y galería).
 - TypeScript estricto y datos validados con Zod en la build.
 - CSS puro con tokens y fuentes WOFF2 locales, sin Tailwind ni CDN.
 - El CV (`/cv/`) y su PDF se generan desde los mismos datos.
@@ -15,7 +15,7 @@ Portfolio profesional de Cristian Encarnacion. Sitio estático con Astro, TypeSc
 ## Requisitos
 
 - Node.js 22 o superior.
-- pnpm 12.
+- pnpm 12.23.0.
 
 ## Desarrollo
 

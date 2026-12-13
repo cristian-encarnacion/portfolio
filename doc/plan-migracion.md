@@ -4,6 +4,8 @@
 **Estado:** completado.
 **Rama de trabajo:** `feat/migracion-astro`.
 
+> Documento histórico de la migración. Describe las fases y criterios que se siguieron; el estado actual del proyecto está en [arquitectura](./arquitectura.md).
+
 ## Objetivo
 
 Migrar el portfolio actual de Vite + React + Tailwind + Cloudflare a un sitio estático con Astro, TypeScript y React, publicado con GitHub Actions en GitHub Pages. Mantener el diseño y el contenido actuales, pero con CSS propio, datos separados, assets ordenados y documentación en `doc/`.
@@ -37,7 +39,6 @@ Migrar el portfolio actual de Vite + React + Tailwind + Cloudflare a un sitio es
 │   │   │   ├── ecashlottery/
 │   │   │   └── visas-united-states/
 │   │   ├── fuentes/
-│   │   ├── iconos/
 │   │   └── imagenes/
 │   ├── components/
 │   ├── data/
