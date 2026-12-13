@@ -4,6 +4,24 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-12-13
+
+### Agregado
+
+- Proyecto Open With Code en el catálogo, con capturas, ficha completa y enlaces al sitio y al repositorio.
+- Open With Code queda como proyecto destacado en la home y en el CV.
+
+## [0.9.0] - 2026-12-13
+
+### Agregado
+
+- Proyecto Last Day on Build en el catálogo, con capturas y ficha completa.
+- Last Day on Build queda como proyecto destacado junto a QuickLink en la home y en el CV.
+
+### Cambiado
+
+- Las dependencias de producción quedan fijadas a versiones exactas, igual que las de desarrollo.
+
 ## [0.8.1] - 2026-12-07
 
 ### Cambiado
