@@ -355,5 +355,75 @@
       }
     ],
     "featured": true
+  },
+  {
+    "id": "open-with-code",
+    "index": "12",
+    "title": "Open With Code",
+    "category": "Escritorio",
+    "year": "2026",
+    "clientOrContext": "Producto propio · Linux",
+    "summary": "Lanzador de proyectos para Linux orientado al teclado: filtra tus carpetas raíz y abre el repositorio en el editor o la terminal al instante.",
+    "description": "Open With Code es un lanzador nativo para Linux que descubre los proyectos dentro de las carpetas raíz que registres y los abre con el editor, la terminal o el explorador que elijas. El lanzador compacto (800×600) prioriza el teclado: búsqueda instantánea, filtro por carpeta, Enter configurable, Ctrl+Enter para la terminal y Esc para ocultar. El gestor permite administrar carpetas, editores, terminales, ajustes, temas y respaldos en JSON v1, con interfaz bilingüe español/inglés y temas Islands claro y oscuro.",
+    "challenge": "Abrir un proyecto desde una terminal o un menú implica recordar la ruta, cambiar de directorio y escribir el comando del editor. Con decenas de repositorios repartidos en varias carpetas raíz, esa fricción se repite muchas veces al día y cada editor o terminal exige argumentos distintos.",
+    "solution": "Construí la app con Tauri 2 sobre un backend en Rust y un frontend en React, TypeScript y Tailwind CSS v4. El backend implementa el descubrimiento de proyectos, la persistencia atómica en JSON y el lanzamiento de procesos externos detrás de puertos y dominios desacoplados; el frontend separa lanzador y gestor por dominios y usa un puente Tauri con simulación en navegador. Los editores y terminales se configuran como comandos CLI con el marcador {path}, y los temas se importan desde JSON con tokens de color validados.",
+    "impact": "Abre cualquier proyecto en milisegundos sin salir del teclado, con editores y terminales a medida, temas personalizados y un respaldo portable de toda la configuración.",
+    "stack": [
+      "Tauri 2",
+      "Rust",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "links": [
+      {
+        "label": "Sitio y descargas",
+        "href": "https://cristian-encarnacion.github.io/owc_website/"
+      },
+      {
+        "label": "Repositorio",
+        "href": "https://github.com/cristian-encarnacion/open_with_code"
+      }
+    ],
+    "cover": "portada.webp",
+    "coverAlt": "Lanzador de Open With Code con la lista de proyectos y los atajos de teclado",
+    "gallery": [
+      {
+        "file": "portada.webp",
+        "alt": "Lanzador de Open With Code con la búsqueda de proyectos activa",
+        "caption": "Búsqueda instantánea y lanzamiento desde el teclado"
+      },
+      {
+        "file": "1.webp",
+        "alt": "Gestor de carpetas raíz y proyectos descubiertos",
+        "caption": "Carpetas raíz y proyectos descubiertos automáticamente"
+      },
+      {
+        "file": "2.webp",
+        "alt": "Configuración de editores CLI con argumentos y el marcador {path}",
+        "caption": "Cualquier editor CLI con argumentos propios"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Configuración de terminales para abrir en la ruta del proyecto",
+        "caption": "Terminal favorita abierta en la ruta exacta"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Ajustes de acción de Enter, idioma y tema",
+        "caption": "Acción de Enter, idioma y tema a tu medida"
+      },
+      {
+        "file": "5.webp",
+        "alt": "Respaldo portable de la configuración en JSON v1",
+        "caption": "Exportación e importación de la configuración en JSON v1"
+      },
+      {
+        "file": "6.webp",
+        "alt": "Temas Islands y tokens de color personalizados desde JSON",
+        "caption": "Temas Islands personalizados desde JSON"
+      }
+    ],
+    "featured": true
   }
 ]
