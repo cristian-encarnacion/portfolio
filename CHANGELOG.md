@@ -4,6 +4,10 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Capturas de QuickLink actualizadas a la interfaz real de la versión 1.3.0, en tema oscuro y claro.
+
 ## [0.10.0] - 2026-12-13
 
 ### Agregado
