@@ -1,0 +1,265 @@
+/* Animated calm mauve ambient backdrop */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-bg__grid {
+  position: absolute;
+  inset: -40px;
+  background-image: radial-gradient(var(--color-grid-line) 1.25px, transparent 1.25px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 25%, #000 30%, transparent 100%);
+  animation: grid-drift 44s linear infinite;
+  will-change: transform;
+}
+
+.ambient-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(82px);
+  will-change: transform;
+}
+
+.ambient-bg__orb--one {
+  top: -12rem;
+  left: -6rem;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, var(--color-orb-1) 0%, transparent 72%);
+  animation: orb-float-one 26s ease-in-out infinite alternate;
+}
+
+.ambient-bg__orb--two {
+  top: 14%;
+  right: -10rem;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, var(--color-orb-2) 0%, transparent 72%);
+  animation: orb-float-two 32s ease-in-out infinite alternate;
+}
+
+.ambient-bg__orb--three {
+  bottom: -14rem;
+  left: 26%;
+  width: 42rem;
+  height: 30rem;
+  background: radial-gradient(circle, var(--color-orb-3) 0%, transparent 72%);
+  animation: orb-float-three 36s ease-in-out infinite alternate;
+}
+
+.ambient-bg__beam {
+  position: absolute;
+  top: -18%;
+  left: 12%;
+  width: 76%;
+  height: 32rem;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    var(--color-accent-soft) 50%,
+    transparent 80%
+  );
+  filter: blur(68px);
+  opacity: 0.7;
+  animation: beam-sway 24s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Marquee divider strip */
+
+.marquee-strip {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--nido-raised) 55%, transparent);
+  padding-block: 0.75rem;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-strip__track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  animation: marquee-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-strip:hover .marquee-strip__track {
+  animation-play-state: paused;
+}
+
+.marquee-strip__group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-strip__sep {
+  color: var(--nido-ink);
+}
+
+/* Above-the-fold Hero entrance */
+
+.hero-animate {
+  animation: rise-in 540ms var(--ease-out-expo) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Scroll reveal progression */
+
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyframes (compositor-only: transform & opacity) */
+
+@keyframes grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(32px, 32px, 0);
+  }
+}
+
+@keyframes orb-float-one {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3.5rem, 2.5rem, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(1.5rem, 5rem, 0) scale(0.96);
+  }
+}
+
+@keyframes orb-float-two {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4rem, 2rem, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1.5rem, -2rem, 0) scale(0.95);
+  }
+}
+
+@keyframes orb-float-three {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5rem, -2rem, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(3rem, -1rem, 0) scale(0.98);
+  }
+}
+
+@keyframes beam-sway {
+  0% {
+    transform: translate3d(-4%, 0, 0) rotate(-3deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(4%, 2%, 0) rotate(2deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shorter Astro View Transitions */
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 140ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+@media print {
+  .ambient-bg,
+  .marquee-strip,
+  .header-progress {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg__grid,
+  .ambient-bg__orb,
+  .ambient-bg__beam,
+  .marquee-strip__track,
+  .hero-animate {
+    animation: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+
+  .has-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

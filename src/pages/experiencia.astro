@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactSection from '../components/ContactSection.astro';
 import ExperienceExplorer from '../components/islands/ExperienceExplorer';
-import { education, experience, profile } from '../lib/content';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { education, experience, profile } from '../lib/domain/portfolio';
 ---
 
 <BaseLayout
@@ -21,7 +21,9 @@ import { education, experience, profile } from '../lib/content';
     <div class="education-list">
       {education.map((item) => (
         <article class="education-item">
-          <p class="education-item__status mono">{item.status}</p>
+          <p class="education-item__status mono nido-status nido-status--ink">
+            ◐ {item.status}
+          </p>
           <div>
             <h3 class="education-item__degree">{item.degree}</h3>
             <p class="education-item__institution">{item.institution}</p>

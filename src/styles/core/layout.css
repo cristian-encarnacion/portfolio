@@ -3,12 +3,14 @@
   top: -100%;
   left: 1rem;
   z-index: 100;
-  padding: 0.65rem 1rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-inverse-bg);
-  color: var(--color-inverse-text);
+  padding: 0.65rem 1.15rem;
+  border: var(--border-window) solid var(--nido-primary);
+  border-radius: var(--radius-pill);
+  background: var(--nido-primary);
+  color: var(--nido-primary-fg);
+  font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .skip-link:focus {
@@ -21,41 +23,64 @@
 }
 
 .container {
-  width: 100%;
-  max-width: var(--container);
+  width: var(--container);
+  max-width: none;
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
 
-/* Header */
+/* Header — Nido Superior Bar */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--nido-surface) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.header-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nido-ink), var(--nido-primary));
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  width: min(90vw, var(--container));
+  gap: 2rem;
+  width: var(--container);
+  max-width: none;
   margin-inline: auto;
-  padding: 0.75rem var(--container-padding);
+  padding-block: 0.7rem;
 }
 
 .brand {
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-lg);
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-text-strong);
   white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.brand:hover {
+  color: var(--nido-ink);
 }
 
 .site-nav {
@@ -68,31 +93,35 @@
   position: relative;
   padding-block: 0.35rem;
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-muted);
   white-space: nowrap;
+  flex-shrink: 0;
   transition: color var(--transition-fast);
 }
 
 .site-nav__link::after {
   position: absolute;
+  right: 0;
   bottom: 0;
   left: 0;
-  width: 0;
-  height: 1px;
-  background: currentColor;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--nido-ink);
   content: "";
-  transition: width var(--transition-base);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-base);
 }
 
 .site-nav__link:hover,
 .site-nav__link.is-active {
-  color: var(--color-text-strong);
+  color: var(--nido-ink);
 }
 
 .site-nav__link.is-active::after,
 .site-nav__link:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 .header-actions {
@@ -113,22 +142,29 @@
   gap: 0.375rem;
   min-width: 2.5rem;
   min-height: 2.5rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: transparent;
+  padding: 0.45rem 0.85rem;
+  border: var(--border-window) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
   color: var(--color-text-soft);
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 600;
+  white-space: nowrap;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
-    color var(--transition-fast);
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .icon-button:hover {
+  border-color: var(--nido-primary);
   background: var(--color-surface);
-  color: var(--color-text-strong);
+  color: var(--nido-ink);
+}
+
+.icon-button:active {
+  transform: scale(0.97);
 }
 
 .theme-toggle__option {
@@ -158,10 +194,12 @@
   top: 100%;
   right: 0;
   left: 0;
-  padding: 1rem var(--container-padding) 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
+  padding: 1rem 5% 1.25rem;
+  border-bottom: var(--border-window) solid var(--color-border);
+  background: color-mix(in srgb, var(--nido-surface) 96%, transparent);
+  backdrop-filter: blur(18px);
   box-shadow: var(--shadow-soft);
+  animation: fade-scale-in 180ms ease both;
 }
 
 .mobile-menu__nav {
@@ -171,15 +209,20 @@
 }
 
 .mobile-menu__link {
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
   color: var(--color-text-soft);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
+.mobile-menu__link:hover,
 .mobile-menu__link[aria-current="page"] {
-  color: var(--color-text-strong);
+  background: var(--color-surface);
+  color: var(--nido-ink);
 }
 
 .mobile-menu__cta {
@@ -191,20 +234,23 @@
 
 .site-footer {
   border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--nido-raised) 48%, transparent);
 }
 
 .site-footer__inner {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: min(90vw, var(--container));
+  width: var(--container);
+  max-width: none;
   margin-inline: auto;
-  padding: 2rem var(--container-padding);
+  padding-block: 2rem;
 }
 
 .site-footer__meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -212,7 +258,8 @@
 
 .site-footer__name {
   color: var(--color-text-strong);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .site-footer__links {
@@ -220,16 +267,19 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-soft);
 }
 
 .site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   transition: color var(--transition-fast);
 }
 
 .site-footer__links a:hover {
-  color: var(--color-text-strong);
+  color: var(--nido-ink);
 }
 
 @media (min-width: 640px) {

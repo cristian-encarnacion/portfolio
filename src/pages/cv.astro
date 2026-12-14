@@ -2,9 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import retrato from '../assets/imagenes/retrato-cv.jpg';
-import { education, experience, profile, projects, skills } from '../lib/content';
-import '../styles/cv.css';
-
+import { education, experience, profile, projects, skills } from '../lib/domain/portfolio';
+import '../styles/pages/cv.css';
 ---
 
 <BaseLayout
@@ -19,7 +18,7 @@ import '../styles/cv.css';
         <ul class="cv__contact">
           <li>{profile.location}</li>
           <li>809-271-9505</li>
-          <li>cristianjosue0610@gmail.com</li>
+          <li>{profile.email}</li>
           <li>github: cristian-encarnacion</li>
           <li>linkedin: cristian-encarnacion-8hbw</li>
         </ul>

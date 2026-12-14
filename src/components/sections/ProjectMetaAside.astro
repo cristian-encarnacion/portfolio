@@ -1,0 +1,28 @@
+---
+import type { Project } from '../../lib/schemas/portfolio';
+
+interface Props {
+  project: Pick<Project, 'impact' | 'year' | 'category' | 'stack'>;
+}
+
+const { project } = Astro.props;
+---
+
+<aside class="project-detail__aside">
+  <div>
+    <p class="project-detail__label">Impacto</p>
+    <p class="project-detail__impact">{project.impact}</p>
+  </div>
+  <div class="project-detail__aside-block">
+    <p class="project-detail__label">Año y categoría</p>
+    <p class="project-detail__value mono">
+      {project.year} · {project.category}
+    </p>
+  </div>
+  {project.stack && project.stack.length > 0 && (
+    <div class="project-detail__aside-block">
+      <p class="project-detail__label">Stack</p>
+      <p class="project-detail__value">{project.stack.join(' · ')}</p>
+    </div>
+  )}
+</aside>

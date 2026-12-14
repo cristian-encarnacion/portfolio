@@ -1,50 +1,55 @@
 # Contenido
 
-Guía para actualizar el contenido sin tocar componentes.
+Guía práctica para actualizar textos, proyectos, experiencia y enlaces sin tocar componentes.
 
 ## Dónde editar
 
-Todo el contenido está en `src/data/`:
+Todo el contenido reside en `src/data/`:
 
-- **Perfil y hero:** `profile.json` (`headline`, `bio`, `metrics`, enlaces).
-- **Habilidades:** `skills.json`; `featured` decide qué áreas aparecen en la home.
-- **Proyectos:** `projects.json`; `featured` decide qué aparece en la home y en el CV.
-- **Experiencia:** `experience.json`; `featured` decide qué se muestra en la home.
+- **Perfil y hero:** `profile.json` (`headline`, `bio`, `kicker`, `availabilityBadge`, enlaces y retrato).
+- **Habilidades:** `skills.json`; `featured: true` decide qué áreas aparecen por defecto en la home.
+- **Proyectos:** `src/data/projects/*.json`; `featured: true` decide qué proyectos aparecen en la home.
+- **Experiencia:** `experience.json`; `featured: true` decide qué entradas se muestran en la home.
 - **Formación:** `education.json`.
-- **Contacto:** `contact.json` (`headline`, `description`, correo y textos de Gmail).
+- **Contacto:** `contact.json` (`headline`, `description`, correo, asunto/cuerpo de Gmail y `cvUrl`).
 
-No edites el HTML generado ni `dist/`: se sobrescribe en cada build.
+No edites `dist/` ni el HTML generado: se sobrescriben en cada compilación.
 
-## Reglas de redacción
+## Reglas editoriales
 
-- Español neutro, frases cortas y voz activa.
-- Sin superlativos vacíos ni lenguaje de marketing.
-- Los logros de experiencia son resultados concretos, no listas de tareas.
-- Los textos de proyecto explican contexto, reto, solución e impacto.
+- Español neutro, frases directas y voz activa.
+- Evita superlativos vacíos o lenguaje publicitario genérico.
+- En experiencia, prioriza resultados concretos sobre listas de tareas.
+- En proyectos, diferencia claramente **contexto**, **reto**, **solución** e **impacto**.
+- Mantén el repositorio apto para público: no incluyas credenciales, tokens ni datos sensibles privados en los JSON.
 
 ## Enlaces
 
-- `profile.github` y `profile.linkedin` se usan en la cabecera, el pie y el CV.
-- El botón de Gmail usa `contact.email`, `gmailSubject` y `gmailBody` mediante `src/lib/gmail.ts`.
-- Cada proyecto puede declarar enlaces externos en `links` (`{ label, href }`), como su sitio, demo o repositorio.
-- Los enlaces externos llevan `rel="noopener noreferrer"`.
+- `profile.github` y `profile.linkedin` alimentan el hero, el pie de página y el CV.
+- Los botones de Gmail usan `contact.email`, `gmailSubject` y `gmailBody` mediante `src/lib/utils/gmail.ts`.
+- Cada proyecto puede declarar enlaces externos en `links` (`{ label, href }`). Todos llevan `rel="noopener noreferrer"`.
 
 ## Imágenes
 
-Ver `doc/assets.md`. Los nombres de archivo se referencian desde los JSON; la ruta se resuelve sola.
+Ver [Assets](./assets.md). Los nombres de archivo se referencian desde los JSON y se resuelven automáticamente por slug.
 
 ## CV
 
-El CV se genera desde estos mismos JSON. Al cambiar experiencia, proyectos o habilidades, ejecuta `pnpm build && pnpm cv:pdf` para actualizar el PDF. Ver `doc/cv.md`.
-
-## Verificación
-
-Antes de publicar un cambio de contenido:
+La página `/cv/` se renderiza desde estos mismos JSON. Tras actualizar experiencia, proyectos o habilidades, regenera el PDF con:
 
 ```bash
-pnpm check
-pnpm build
-pnpm preview
+npm run build
+npm run cv:pdf
 ```
 
-Revisa la home, `/proyectos/`, una ficha de proyecto y `/cv/`.
+Ver [CV](./cv.md).
+
+## Verificación antes de publicar
+
+```bash
+npm run check
+npm run build
+npm run preview
+```
+
+Abre `http://localhost:3000/` y comprueba la home, `/proyectos/`, una ficha `/proyectos/<id>/`, `/experiencia/` y `/cv/` en tema claro y oscuro.

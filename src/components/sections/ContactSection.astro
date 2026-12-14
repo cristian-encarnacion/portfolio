@@ -1,8 +1,8 @@
 ---
 import { ArrowUpRight, Download, Mail } from 'lucide-react';
-import { contact } from '../lib/content';
-import { buildGmailComposeUrl } from '../lib/gmail';
-import { withBase } from '../lib/url';
+import { contact } from '../../lib/domain/portfolio';
+import { buildGmailComposeUrl } from '../../lib/utils/gmail';
+import { withBase } from '../../lib/utils/url';
 
 const gmailUrl = buildGmailComposeUrl({
   to: contact.email,
@@ -14,7 +14,7 @@ const cvHref = contact.cvUrl ? withBase(`/${contact.cvUrl}`) : undefined;
 ---
 
 <section id="contacto" class="section section--bordered container">
-  <div class="contact-card">
+  <div class="contact-card" data-reveal>
     <div class="contact-card__copy">
       <p class="section-kicker">Contacto directo</p>
       <h2 class="contact-card__title">{contact.headline}</h2>

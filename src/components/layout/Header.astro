@@ -1,10 +1,10 @@
 ---
-import { contact, profile } from '../lib/content';
-import { buildGmailComposeUrl } from '../lib/gmail';
-import { navLinks } from '../lib/nav';
-import { isActive, stripBase, withBase } from '../lib/url';
-import ThemeToggle from './islands/ThemeToggle';
-import MobileMenu from './islands/MobileMenu';
+import { contact, profile } from '../../lib/domain/portfolio';
+import { buildGmailComposeUrl } from '../../lib/utils/gmail';
+import { navLinks } from '../../lib/utils/nav';
+import { isActive, stripBase, withBase } from '../../lib/utils/url';
+import ThemeToggle from '../islands/ThemeToggle';
+import MobileMenu from '../islands/MobileMenu';
 
 const gmailUrl = buildGmailComposeUrl({
   to: contact.email,
@@ -21,7 +21,7 @@ const links = navLinks.map((link) => ({
 const contactHref = `${withBase('/')}#contacto`;
 ---
 
-<header class="site-header">
+<header class="site-header" transition:name="site-header">
   <div class="site-header__inner">
     <a class="brand" href={withBase('/')}>{profile.shortName}</a>
 
@@ -50,4 +50,5 @@ const contactHref = `${withBase('/')}#contacto`;
       <MobileMenu client:load links={links} gmailUrl={gmailUrl} contactHref={contactHref} />
     </div>
   </div>
+  <div class="header-progress" aria-hidden="true"></div>
 </header>

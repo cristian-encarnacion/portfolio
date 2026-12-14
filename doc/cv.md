@@ -1,42 +1,46 @@
 # CV
 
-El CV tiene una sola fuente de verdad: los JSON de `src/data/`. La página `/cv` se renderiza desde esos datos y el PDF se genera a partir de esa misma página.
+El CV tiene una única fuente de verdad: los archivos JSON de `src/data/`. La página `/cv/` se renderiza desde esos datos y el PDF descargable se genera a partir de esa misma vista.
 
 ## Página
 
-- Archivo: `src/pages/cv.astro`.
-- Ruta pública: `/portfolio/cv/`.
-- Estilos: `src/styles/cv.css` (incluye reglas de impresión A4).
-- Foto: `src/assets/imagenes/retrato-cv.jpg`, la única copia del retrato.
+- Archivo: `src/pages/cv.astro`
+- Ruta local por defecto: `/cv/` (o `/portfolio/cv/` cuando `BASE_PATH=/portfolio/`)
+- Estilos: `src/styles/cv.css` (incluye reglas `@media print` en formato A4 y oculta el fondo animado, la cabecera y el pie)
+- Foto: `src/assets/imagenes/retrato-cv.jpg`
 
-La página toma de `profile`, `experience`, `projects`, `skills` y `education`. Al cambiar cualquiera de esos JSON, el CV se actualiza en la siguiente build.
+La página toma información de `profile`, `experience`, `projects`, `skills` y `education`. Al editar cualquiera de los JSON, el CV HTML se actualiza en la siguiente compilación.
 
-## PDF
+## Generación del PDF
 
-El PDF se genera con Chrome o Chromium en modo headless sobre la página ya compilada.
+El PDF se genera con Chrome o Chromium en modo headless sobre la página compilada:
 
 ```bash
-pnpm build
-pnpm cv:pdf
+npm run build
+npm run cv:pdf
 ```
 
-El script `scripts/generar-cv.mjs`:
+Si vas a generar el PDF para despliegue bajo subruta (`/portfolio/`):
 
-1. Comprueba que existe `dist/cv/index.html`.
-2. Levanta un servidor estático local para `dist/` bajo `/portfolio/`.
-3. Abre `/portfolio/cv/` con Chrome headless y escribe el PDF.
-4. Guarda el resultado en `public/cv/cristian-encarnacion-cv.pdf` y lo copia a `dist/cv/`.
+```bash
+BASE_PATH=/portfolio/ npm run build
+BASE_PATH=/portfolio/ npm run cv:pdf
+```
 
-Si el PDF debe volver a generarse sin rebuild, basta con repetir `pnpm cv:pdf`.
+### Qué hace `scripts/generar-cv.mjs`
 
-### Requisitos
+1. Verifica que exista `dist/cv/index.html`.
+2. Levanta un servidor estático temporal para `dist/` bajo `BASE_PATH` (por defecto `/`).
+3. Abre `<base>cv/` con Chrome/Chromium headless e imprime la página en PDF sin encabezados ni pies de navegador.
+4. Guarda el archivo resultante en `public/cv/cristian-encarnacion-cv.pdf` y lo copia dentro de `dist/cv/`.
 
-- Google Chrome, Google Chrome Stable o Chromium instalados.
-- `CHROME_PATH` para indicar una ruta distinta.
-- `CV_PORT` para cambiar el puerto del servidor temporal (por defecto `4323`).
+### Requisitos y variables opcionales
+
+- Google Chrome, Google Chrome Stable o Chromium instalados en el sistema.
+- `CHROME_PATH`: ruta manual al ejecutable si no está en el `PATH`.
+- `CV_PORT`: puerto del servidor temporal (por defecto `4323`).
+- `BASE_PATH`: ruta base de montaje (por defecto `/`).
 
 ## Descarga
 
-`src/data/contact.json` apunta a `cv/cristian-encarnacion-cv.pdf`. El botón «Descargar CV» usa `withBase` para resolver la ruta bajo `/portfolio/`.
-
-El PDF se versiona en `public/cv/` porque GitHub Pages lo sirve con una URL estable y sin pasar por el optimizador de Astro.
+`src/data/contact.json` apunta a `cv/cristian-encarnacion-cv.pdf`. El botón «Descargar CV» usa `withBase()` para resolver correctamente la ruta tanto en raíz `/` como bajo subrutas.

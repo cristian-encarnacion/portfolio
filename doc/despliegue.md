@@ -1,59 +1,57 @@
-# Despliegue
+# Despliegue y CI/CD
 
-El sitio se publica en GitHub Pages desde `main` mediante GitHub Actions. No hay servidor propio ni variables de entorno: la build es totalmente estática.
+El sitio es completamente estático (`output: 'static'`) y se publica automáticamente en GitHub Pages desde la rama `main` mediante GitHub Actions. No requiere base de datos ni credenciales privadas.
 
-## URL y base
+## URLs y `BASE_PATH`
 
-- Repositorio: `cristian-encarnacion/portfolio`.
-- URL: `https://cristian-encarnacion.github.io/portfolio/`.
-- Base de Astro: `/portfolio/`.
+- **Repositorio:** `cristian-encarnacion/portfolio`
+- **Sitio publicado:** `https://cristian-encarnacion.github.io/portfolio/`
+- **Entorno local / raíz:** `BASE_PATH=/` (valor por defecto en `astro.config.mjs` y `.env.example`)
+- **Entorno GitHub Pages:** `BASE_PATH=/portfolio/` (inyectado en el paso de build de GitHub Actions)
 
-`astro.config.mjs` fija `site` y `base`. Cualquier enlace o asset interno debe resolverse con `withBase` (`src/lib/url.ts`) o con el componente `Image` de Astro, para que funcione bajo la subruta.
+Todos los enlaces internos y recursos utilizan `withBase()` (`src/lib/url.ts`), `import.meta.env.BASE_URL` o el componente `<Image />` de Astro, por lo que el sitio funciona de forma idéntica en `/` y en `/portfolio/`.
 
 ## Workflows
 
 ### `.github/workflows/ci.yml`
 
-Se ejecuta en pull requests hacia `main` y de forma manual:
+Se ejecuta en pull requests hacia `main` y de forma manual (`workflow_dispatch`):
 
-1. Instala dependencias con `pnpm install --frozen-lockfile`.
-2. Ejecuta `pnpm check`.
-3. Ejecuta `pnpm build`.
-
-Si falla el tipado o la build, el PR no se puede fusionar.
+1. Usa Node.js 22 (`actions/setup-node@v4`).
+2. Instala dependencias con `npm install --no-audit --no-fund`.
+3. Ejecuta `npm run check` (`astro check`).
+4. Ejecuta `npm run build` con `BASE_PATH=/portfolio/`.
 
 ### `.github/workflows/deploy.yml`
 
 Se ejecuta en cada push a `main` y de forma manual:
 
-1. Instala dependencias y valida con `pnpm check` y `pnpm build`.
-2. Configura Pages con `actions/configure-pages`.
-3. Sube `dist/` con `actions/upload-pages-artifact`.
-4. Publica con `actions/deploy-pages`.
+1. Instala dependencias, ejecuta `npm run check` y compila `dist/` con `BASE_PATH=/portfolio/`.
+2. Configura Pages (`actions/configure-pages@v5`).
+3. Sube `dist/` (`actions/upload-pages-artifact@v4`).
+4. Publica en `github-pages` (`actions/deploy-pages@v4`).
 
-Permisos: `contents: read`, `pages: write` e `id-token: write`. La concurrencia `pages` evita despliegues solapados.
+Permisos mínimos aplicados: `contents: read`, `pages: write`, `id-token: write`.
 
 ## Configuración en GitHub
 
-1. Settings → Pages → Source: **GitHub Actions**.
-2. Settings → Actions → General: permitir workflows.
-3. Si el repositorio es privado, Pages requiere un plan que lo permita.
+1. **Settings → Pages → Source:** seleccionar **GitHub Actions**.
+2. **Settings → Actions → General:** permitir la ejecución de workflows.
 
-## Comprobaciones tras publicar
+## Checklist de verificación tras publicar
 
-- La home carga en `https://cristian-encarnacion.github.io/portfolio/`.
-- Las fuentes, imágenes y el favicon cargan desde `/portfolio/`.
-- `/portfolio/proyectos/`, `/portfolio/experiencia/` y `/portfolio/cv/` responden 200.
-- Una URL inexistente devuelve el `404.html` del sitio.
-- El botón de descarga del CV entrega el PDF.
+- La página principal carga en `https://cristian-encarnacion.github.io/portfolio/`.
+- Fuentes WOFF2, estilos, iconos e imágenes cargan sin errores 404.
+- `/portfolio/proyectos/`, `/portfolio/experiencia/` y `/portfolio/cv/` responden HTTP 200.
+- Una ruta inexistente muestra `404.html` con navegación funcional.
+- El botón «Descargar CV» entrega `cristian-encarnacion-cv.pdf`.
+- No existen secretos, archivos `.env` ni URLs internas en el historial publicado.
 
-## Build local
+## Simulación local exacta de GitHub Pages
 
 ```bash
-pnpm install
-pnpm check
-pnpm build
-pnpm preview
+npm install
+npm run check
+BASE_PATH=/portfolio/ npm run build
+BASE_PATH=/portfolio/ npm run preview
 ```
-
-`pnpm preview` sirve `dist/` bajo `/portfolio/`. El CV se regenera aparte con `pnpm cv:pdf` (ver `doc/cv.md`).

@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getProjectImage } from '../lib/assets';
-import { featuredProjects } from '../lib/content';
-import { withBase } from '../lib/url';
+import { featuredProjects } from '../../lib/domain/portfolio';
+import { getProjectImage } from '../../lib/media/assets';
+import { withBase } from '../../lib/utils/url';
 ---
 
 <section id="proyectos" class="section section--bordered container">
-  <div class="section__header">
+  <div class="section__header" data-reveal>
     <div class="section__intro">
       <h2 class="section__title">Proyectos</h2>
       <p class="section__text">
@@ -21,16 +21,20 @@ import { withBase } from '../lib/url';
   </div>
 
   <div class="projects-grid">
-    {featuredProjects.map((project) => {
+    {featuredProjects.map((project, index) => {
       const image = getProjectImage(project.id, project.cover);
       return (
-        <article class="project-card">
+        <article
+          class="project-card"
+          data-reveal
+          style={`--reveal-delay: ${Math.min(index * 80, 240)}ms`}
+        >
           <a
             class="project-card__link"
             href={withBase(`/proyectos/${project.id}/`)}
             aria-label={`Ver detalles de ${project.title}`}
           >
-            <div class="project-card__media">
+            <div class="project-card__media" transition:name={`project-media-${project.id}`}>
               {image ? (
                 <Image
                   src={image}
@@ -39,6 +43,7 @@ import { withBase } from '../lib/url';
                   sizes="(min-width: 768px) 50vw, 100vw"
                   class="project-card__image"
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <div class="project-card__fallback" role="img" aria-label={project.coverAlt}>
@@ -55,7 +60,9 @@ import { withBase } from '../lib/url';
                 <span aria-hidden="true">·</span>
                 <span>{project.year}</span>
               </div>
-              <h3 class="project-card__title">{project.title}</h3>
+              <h3 class="project-card__title" transition:name={`project-title-${project.id}`}>
+                {project.title}
+              </h3>
               <p class="project-card__summary">{project.summary}</p>
               <span class="project-card__cta">
                 Ver caso

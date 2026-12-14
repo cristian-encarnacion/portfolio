@@ -1,6 +1,7 @@
 # Dependencias
 node_modules/
 .pnpm-store/
+bun.lock
 
 # Salidas de compilación y caché
 dist/

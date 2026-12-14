@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../assets/fuentes/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}

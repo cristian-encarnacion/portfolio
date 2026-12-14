@@ -3,20 +3,21 @@
   "private": true,
   "version": "0.10.0",
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
     "check": "astro check",
     "lint": "astro check",
     "cv:pdf": "node scripts/generar-cv.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/quicksand": "^5.3.1",
     "astro": "7.4.14",
     "lucide-react": "1.87.0",
     "react": "19.3.1",

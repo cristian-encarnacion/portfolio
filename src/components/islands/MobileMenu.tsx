@@ -1,26 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-
-interface NavLink {
-  href: string;
-  label: string;
-  active: boolean;
-}
+import type { NavLinkItem } from '../../lib/utils/nav';
 
 interface MobileMenuProps {
-  links: NavLink[];
+  links: readonly NavLinkItem[];
   gmailUrl: string;
   contactHref: string;
 }
 
 export default function MobileMenu({ links, gmailUrl, contactHref }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown);
@@ -30,6 +29,7 @@ export default function MobileMenu({ links, gmailUrl, contactHref }: MobileMenuP
   return (
     <div className="mobile-menu">
       <button
+        ref={toggleRef}
         type="button"
         className="icon-button mobile-menu__toggle"
         aria-expanded={open}

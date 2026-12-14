@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { profile, siteMetrics } from '../../lib/domain/portfolio';
+import { heroImage } from '../../lib/media/assets';
+import { withBase } from '../../lib/utils/url';
+
+const ribbonItems = [
+  'Arquitectura Full-Stack',
+  'Aplicaciones Web & Móviles',
+  'Software de Escritorio',
+  'Sistemas Internos',
+  'Diseño de Producto',
+  'Despliegue Continuo',
+];
+---
+
+<section id="inicio" class="hero container">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker hero-animate" style="--enter-delay: 0ms">{profile.kicker}</p>
+      <h1 class="hero__title hero-animate" style="--enter-delay: 60ms">{profile.headline}</h1>
+      <p class="hero__bio hero-animate" style="--enter-delay: 120ms">{profile.bio}</p>
+
+      <div class="hero__actions hero-animate" style="--enter-delay: 180ms">
+        <a class="button button--primary" href={withBase('/proyectos/')}>
+          <span>Ver proyectos</span>
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+        </a>
+        <a
+          class="link-inline"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__portrait hero-animate" style="--enter-delay: 100ms">
+      <Image
+        src={heroImage}
+        alt={profile.heroImageAlt}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="hero__image"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__meta">
+        <span>{profile.location}</span>
+        <span class="nido-status nido-status--ok">● {profile.availabilityBadge}</span>
+      </div>
+    </div>
+  </div>
+
+  <dl class="hero__metrics hero-animate" style="--enter-delay: 220ms">
+    {siteMetrics.map((metric) => (
+      <div class="hero__metric">
+        <dd class="hero__metric-value mono">{metric.value}</dd>
+        <dt class="hero__metric-label">{metric.label}</dt>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-strip__track">
+    {[0, 1].map(() => (
+      <div class="marquee-strip__group">
+        {ribbonItems.map((item) => (
+          <>
+            <span>{item}</span>
+            <span class="marquee-strip__sep">·</span>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

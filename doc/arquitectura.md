@@ -1,66 +1,87 @@
 # Arquitectura
 
-Sitio estático construido con Astro, TypeScript y React. Astro genera el HTML de cada ruta en la build; React solo hidrata las islas que necesitan estado en el navegador.
+Sitio estático construido con **Astro 7**, **TypeScript** y **React 19**. Astro genera todo el HTML en tiempo de compilación; React se hidrata únicamente en las islas interactivas que requieren estado en el navegador.
+
+## Flujo de datos y compilación
+
+```text
+src/data/**/*.json ──▶ src/lib/schemas/ ──▶ src/lib/domain/ ──▶ Páginas Astro (.astro)
+                                                                       │
+src/assets/**      ──▶ src/lib/media/   ─────────────────────────▶     ├─ HTML estático (0 KB JS)
+                                                                       └─ Islas React (.tsx) ──▶ dist/
+```
+
+Si cualquier JSON incumple su esquema en `src/lib/schemas/portfolio.ts`, la compilación falla de inmediato antes de emitir artefactos.
 
 ## Stack
 
 - **Astro 7** con `output: 'static'` y `build.format: 'directory'`.
-- **React 19** mediante `@astrojs/react`, solo en islas interactivas.
-- **TypeScript** en modo estricto.
-- **Zod 4** para validar los datos en la build.
-- **CSS puro** con tokens y fuentes WOFF2 locales.
-- **sharp** para el optimizador de imágenes de Astro.
+- **React 19** mediante `@astrojs/react`, restringido a islas interactivas.
+- **TypeScript** en modo estricto (`astro/tsconfigs/strict`).
+- **Zod 4** para validación de contenido en build y derivación de tipos (`z.infer`).
+- **CSS modular puro** con Custom Properties y fuentes WOFF2 locales (sin Tailwind ni CDNs externos).
+- **sharp** para optimización de imágenes en `astro:assets` y generación de `srcSet`.
 
 ## Rutas
 
-| Ruta | Archivo | Render |
+| Ruta | Archivo | Estrategia de render |
 |---|---|---|
-| `/` | `src/pages/index.astro` | Estático + isla de habilidades |
-| `/proyectos/` | `src/pages/proyectos/index.astro` | Estático + isla de filtros |
-| `/proyectos/<id>/` | `src/pages/proyectos/[id].astro` | `getStaticPaths` + isla de galería |
-| `/experiencia/` | `src/pages/experiencia.astro` | Estático + isla de búsqueda |
-| `/cv/` | `src/pages/cv.astro` | Estático |
-| `/404.html` | `src/pages/404.astro` | Estático |
+| `/` | `src/pages/index.astro` | Estático + isla `SkillsSection` (`client:visible`) |
+| `/proyectos/` | `src/pages/proyectos/index.astro` | Estático + isla `ProjectsExplorer` (`client:idle`) |
+| `/proyectos/<id>/` | `src/pages/proyectos/[id].astro` | `getStaticPaths` + isla `ProjectGallery` (`client:load`) |
+| `/experiencia/` | `src/pages/experiencia.astro` | Estático + isla `ExperienceExplorer` (`client:idle`) |
+| `/cv/` | `src/pages/cv.astro` | Estático puro (optimizado para impresión A4) |
+| `/404.html` | `src/pages/404.astro` | Estático puro |
 
-Todas las rutas se sirven bajo la base `/portfolio/`. Los enlaces internos pasan por `withBase` (`src/lib/url.ts`); nunca se escriben rutas absolutas a mano.
+### Resolución de ruta base (`BASE_PATH`)
 
-## Componentes
+`astro.config.mjs` lee `process.env.BASE_PATH ?? '/'`:
 
-- `src/layouts/BaseLayout.astro`: documento HTML, metadatos, Open Graph, canonical, tema inicial, cabecera, pie y enlace de salto.
-- `src/components/*.astro`: secciones estáticas (`Hero`, `FeaturedProjects`, `ExperienceList`, `ContactSection`, `Header`, `Footer`).
-- `src/components/islands/*.tsx`: islas React.
-  - `ThemeToggle`: alterna `data-theme` y guarda la preferencia.
-  - `MobileMenu`: menú móvil con cierre por `Escape`.
-  - `SkillsSection`: muestra solo las áreas destacadas o todas.
-  - `ProjectsExplorer`: filtro por categoría y búsqueda.
-  - `ExperienceExplorer`: búsqueda en trayectoria.
-  - `ProjectGallery`: galería con teclado y lightbox.
+- En **desarrollo local** y entornos raíz, la base por defecto es `/`.
+- En **GitHub Pages**, el workflow define `BASE_PATH=/portfolio/`.
 
-## Librerías internas
+Todos los enlaces internos pasan por `withBase()` (`src/lib/utils/url.ts`) para funcionar sin cambios bajo cualquier subruta.
 
-- `src/lib/content.ts`: importa los JSON, los valida con Zod y exporta datos y tipos. Un JSON inválido rompe la build.
-- `src/lib/assets.ts`: resuelve las imágenes de cada proyecto con `import.meta.glob` y expone `heroImage`.
-- `src/lib/images.ts`: genera variantes responsivas (`srcSet`) para las islas React, que no pueden usar el componente `Image` de Astro.
-- `src/lib/url.ts`: base, `withBase`, `stripBase` e `isActive`.
-- `src/lib/nav.ts`: enlaces de la navegación principal.
-- `src/lib/gmail.ts`: construye la URL de composición de Gmail con destinatario, asunto y cuerpo.
+## Componentes, UI e islas
 
-## Estilos
+### Layout y secciones Astro (`src/components/layout/` y `src/components/sections/`)
 
-`src/styles/global.css` importa, en orden:
+- `layout/Header.astro`: barra superior fija de tres zonas (marca, enlaces de navegación y acciones) con barra de progreso de lectura.
+- `layout/Footer.astro`: pie de página con créditos y enlaces externos.
+- `sections/Hero.astro`: jerarquía principal en contenedor del 70 %, retrato optimizado, métricas calculadas dinámicamente y cinta divisoria continua.
+- `sections/FeaturedProjects.astro`: cuadrícula de ventanas de proyectos destacados con `transition:name` hacia la vista de detalle.
+- `sections/ExperienceList.astro`: trayectoria profesional reciente con indicadores de estado Nido.
+- `sections/ContactSection.astro`: panel elevado de contacto directo vía Gmail y descarga del CV.
+- `sections/ProjectMetaAside.astro`: ficha lateral de impacto, año y stack desacoplada por segregación de interfaz (`Pick`).
 
-1. `tokens.css`: variables de color, tipografía, espacio, radios, sombras y transiciones para claro y oscuro.
-2. `fonts.css`: `@font-face` de las fuentes locales.
-3. `base.css`: reset, tipografía, foco visible, utilidades y respeto a `prefers-reduced-motion`.
-4. `layout.css`: cabecera, navegación, menú móvil y pie.
-5. `content.css`: hero, secciones, tarjetas de proyecto, experiencia, formación y contacto.
-6. `gallery.css`: detalle de proyecto, galería y lightbox.
-7. `cv.css`: página del CV y reglas de impresión A4.
+### Componentes UI compartidos e islas React (`src/components/ui/` y `src/components/islands/`)
 
-No hay Tailwind ni peticiones a Google Fonts.
+| Componente | Directiva | Responsabilidad |
+|---|---|---|
+| `ui/SearchField` | Compartido | Campo de búsqueda reutilizable con limpieza rápida |
+| `islands/ThemeToggle` | `client:load` | Alternancia claro/oscuro delegada a `lib/client/theme.ts` |
+| `islands/MobileMenu` | `client:load` | Drawer móvil accesible con restauración de foco al cerrar |
+| `islands/ProjectGallery` | `client:load` | Carrusel principal compuesto por `GalleryThumbnails` y `GalleryLightbox` |
+| `islands/ProjectsExplorer` | `client:idle` | Filtrado por categoría y búsqueda mediante `lib/domain/search.ts` |
+| `islands/ExperienceExplorer` | `client:idle` | Buscador de trayectoria mediante `lib/domain/search.ts` |
+| `islands/SkillsSection` | `client:visible` | Expansión bajo demanda de áreas técnicas secundarias |
 
-## SEO y accesibilidad
+## Librerías internas (`src/lib/`)
 
-- Cada página pasa `title` y `description` a `BaseLayout`, que añade canonical, Open Graph y Twitter Card.
-- Hay un enlace «Saltar al contenido», foco visible, `aria-current` en la navegación y textos alternativos en todas las imágenes.
-- Las imágenes estáticas usan el componente `Image` de Astro con `widths`, `sizes`, `loading` y dimensiones explícitas.
+- `schemas/portfolio.ts`: esquemas Zod 4 y tipos derivados del dominio.
+- `domain/portfolio.ts`: carga modular de `data/projects/*.json` vía `import.meta.glob`, ordenamiento por índice, búsqueda O(1) con `getProjectById()` y cálculo de `siteMetrics`.
+- `domain/date-utils.ts`: utilidades puras de parseo de periodos y años de experiencia.
+- `domain/search.ts`: filtros puros de proyectos y experiencia desacoplados de la UI.
+- `media/assets.ts` y `media/images.ts`: resolución de portadas, galerías y generación de `srcSet` WebP.
+- `utils/`: utilidades puras (`url.ts`, `nav.ts`, `gmail.ts`).
+- `client/`: manejo de tema (`theme.ts`) y observadores/progreso de scroll idempotentes (`effects.ts`).
+
+## Layout y orden de CSS
+
+`src/layouts/BaseLayout.astro` inyecta los metadatos SEO/Open Graph, el script síncrono anti-flash de tema inicial, el fondo ambiental animado (`ambient-bg`) y carga `src/lib/client/effects.ts` en `astro:page-load`.
+
+`src/styles/global.css` importa las hojas modulares (`<= 400` líneas cada una) en orden estricto de cascada:
+
+1. `core/`: `tokens.css`, `fonts.css`, `base.css`, `animations.css`, `layout.css`.
+2. `sections/`: `hero.css`, `skills.css`, `projects.css`, `experience.css`, `contact.css`.
+3. `pages/`: `project-detail.css`, `gallery.css`, `lightbox.css` y `cv.css` *(importado solo en `cv.astro`)*.

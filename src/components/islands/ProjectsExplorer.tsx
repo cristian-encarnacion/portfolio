@@ -1,46 +1,29 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
-import type { Project } from '../../lib/content';
-import type { ResponsiveImage } from '../../lib/images';
+import { ArrowUpRight } from 'lucide-react';
+import { ALL_CATEGORIES, filterProjects, getProjectCategories } from '../../lib/domain/search';
+import type { ResponsiveImage } from '../../lib/media/images';
+import type { Project } from '../../lib/schemas/portfolio';
+import { withBase } from '../../lib/utils/url';
+import SearchField from '../ui/SearchField';
 
 export interface ProjectCard extends Project {
   coverImage: ResponsiveImage | null;
 }
 
-export default function ProjectsExplorer({ projects }: { projects: ProjectCard[] }) {
-  const [category, setCategory] = useState('Todos');
+export default function ProjectsExplorer({ projects }: { projects: readonly ProjectCard[] }) {
+  const [category, setCategory] = useState(ALL_CATEGORIES);
   const [query, setQuery] = useState('');
 
-  const categories = useMemo(
-    () => ['Todos', ...new Set(projects.map((project) => project.category))],
-    [projects],
+  const categories = useMemo(() => getProjectCategories(projects), [projects]);
+  const filtered = useMemo(
+    () => filterProjects(projects, category, query),
+    [projects, category, query],
   );
 
-  const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase();
-
-    return projects.filter((project) => {
-      if (category !== 'Todos' && project.category !== category) return false;
-      if (!term) return true;
-
-      return [
-        project.title,
-        project.category,
-        project.clientOrContext,
-        project.summary,
-        project.stack?.join(' ') ?? '',
-        project.year,
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(term);
-    });
-  }, [projects, category, query]);
-
-  const isDefaultView = category === 'Todos' && !query.trim();
+  const isDefaultView = category === ALL_CATEGORIES && !query.trim();
 
   function clearFilters() {
-    setCategory('Todos');
+    setCategory(ALL_CATEGORIES);
     setQuery('');
   }
 
@@ -72,27 +55,12 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectCard[]
           ))}
         </div>
 
-        <div className="search-field">
-          <Search size={16} aria-hidden="true" className="search-field__icon" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar proyecto o tecnología..."
-            aria-label="Buscar proyectos"
-            className="search-field__input"
-          />
-          {query && (
-            <button
-              type="button"
-              className="search-field__clear"
-              onClick={() => setQuery('')}
-              aria-label="Limpiar búsqueda"
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Buscar proyecto o tecnología..."
+          ariaLabel="Buscar proyectos"
+        />
       </div>
 
       {filtered.length === 0 ? (
@@ -113,20 +81,26 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectCard[]
               >
                 <a
                   className="project-card__link"
-                  href={`${import.meta.env.BASE_URL}proyectos/${project.id}/`}
+                  href={withBase(`/proyectos/${project.id}/`)}
                   aria-label={`Ver detalles de ${project.title}`}
                 >
-                  <div className="project-card__media">
+                  <div
+                    className="project-card__media"
+                    style={{ viewTransitionName: `project-media-${project.id}` }}
+                  >
                     {project.coverImage ? (
                       <img
                         src={project.coverImage.src}
                         srcSet={project.coverImage.srcSet}
-                        sizes={wide ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
+                        sizes={
+                          wide ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 768px) 50vw, 100vw'
+                        }
                         width={project.coverImage.width}
                         height={project.coverImage.height}
                         alt={project.coverAlt}
                         className="project-card__image"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div
@@ -147,7 +121,12 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectCard[]
                       <span aria-hidden="true">·</span>
                       <span>{project.year}</span>
                     </div>
-                    <h2 className="project-card__title">{project.title}</h2>
+                    <h2
+                      className="project-card__title"
+                      style={{ viewTransitionName: `project-title-${project.id}` }}
+                    >
+                      {project.title}
+                    </h2>
                     <p className="project-card__summary">{project.summary}</p>
                     <span className="project-card__cta">
                       Ver caso

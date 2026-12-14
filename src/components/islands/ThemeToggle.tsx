@@ -1,17 +1,7 @@
 import { Moon, Sun } from 'lucide-react';
+import { toggleTheme } from '../../lib/client/theme';
 
 export default function ThemeToggle() {
-  function toggleTheme() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Almacenamiento no disponible: el tema sigue funcionando en la sesión.
-    }
-  }
-
   return (
     <button
       type="button"

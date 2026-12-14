@@ -1,9 +1,15 @@
 ---
+import '@fontsource/quicksand/600.css';
+import '@fontsource/quicksand/700.css';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/500.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/700.css';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import outfitFont from '../assets/fuentes/outfit.woff2?url';
-import { profile } from '../lib/content';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { profile } from '../lib/domain/portfolio';
 
 interface Props {
   title: string;
@@ -27,7 +33,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="preload" href={outfitFont} as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profile.name} />
@@ -42,26 +48,51 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        const theme =
-          saved === 'dark' || saved === 'light'
-            ? saved
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.dataset.theme = theme;
-      } catch {
-        document.documentElement.dataset.theme = 'light';
+      function applyDocPrefs() {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+
+        if (
+          'IntersectionObserver' in window &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('has-reveal');
+        }
       }
+
+      applyDocPrefs();
+      document.addEventListener('astro:after-swap', applyDocPrefs);
     </script>
   </head>
   <body>
+    <div class="ambient-bg" aria-hidden="true" transition:persist="ambient-bg">
+      <div class="ambient-bg__grid"></div>
+      <div class="ambient-bg__beam"></div>
+      <div class="ambient-bg__orb ambient-bg__orb--one"></div>
+      <div class="ambient-bg__orb ambient-bg__orb--two"></div>
+      <div class="ambient-bg__orb ambient-bg__orb--three"></div>
+    </div>
+
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <Header />
-    <main id="contenido" class="container">
+    <main id="contenido">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      import { initPageEffects } from '../lib/client/effects';
+      document.addEventListener('astro:page-load', initPageEffects);
+    </script>
   </body>
 </html>

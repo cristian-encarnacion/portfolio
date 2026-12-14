@@ -5,7 +5,8 @@ import path from 'node:path';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
-const base = '/portfolio/';
+const rawBase = process.env.BASE_PATH ?? '/';
+const base = `${rawBase.startsWith('/') ? '' : '/'}${rawBase}${rawBase.endsWith('/') ? '' : '/'}`;
 const outputDir = path.join(root, 'public', 'cv');
 const outputFile = path.join(outputDir, 'cristian-encarnacion-cv.pdf');
 const distFile = path.join(dist, 'cv', 'cristian-encarnacion-cv.pdf');
@@ -56,7 +57,7 @@ async function ensurePage() {
   try {
     await stat(path.join(dist, 'cv', 'index.html'));
   } catch {
-    throw new Error('Falta dist/cv/index.html. Ejecuta "pnpm build" antes de generar el PDF.');
+    throw new Error('Falta dist/cv/index.html. Ejecuta "npm run build" antes de generar el PDF.');
   }
 }
 

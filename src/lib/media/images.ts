@@ -10,7 +10,7 @@ export interface ResponsiveImage {
 
 export async function responsiveImage(
   image: ImageMetadata,
-  widths: number[],
+  widths: readonly number[],
 ): Promise<ResponsiveImage> {
   const variants = await Promise.all(
     widths.map(async (width) => {

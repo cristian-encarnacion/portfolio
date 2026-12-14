@@ -1,8 +1,10 @@
-export function buildGmailComposeUrl(params: {
+export interface GmailComposeParams {
   to: string;
   subject?: string;
   body?: string;
-}): string {
+}
+
+export function buildGmailComposeUrl(params: GmailComposeParams): string {
   const url = new URL('https://mail.google.com/mail/');
   url.searchParams.set('view', 'cm');
   url.searchParams.set('fs', '1');

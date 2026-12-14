@@ -4,42 +4,42 @@
 
 ```text
 src/assets/
-├── fuentes/      # WOFF2 locales
-├── imagenes/     # imágenes generales (retrato, logo)
+├── fuentes/      # Tipografías WOFF2 locales
+├── imagenes/     # Imágenes generales (retrato hero y foto CV)
 └── proyectos/
-    └── <slug>/   # una carpeta por proyecto
+    └── <slug>/   # Una carpeta por proyecto (coincide con id en data/projects/*.json)
 ```
 
-`public/` queda reservado para archivos con URL estable que no pasan por el optimizador de Astro:
+`public/` queda reservado únicamente para archivos con URL estable que no pasan por el optimizador de Astro:
 
 - `favicon.svg`
-- `cv/` (PDF generado)
+- `cv/cristian-encarnacion-cv.pdf`
 - `robots.txt`
 
 ## Proyectos
 
-Cada proyecto vive en `src/assets/proyectos/<slug>/`, donde `<slug>` es el `id` del proyecto en `src/data/projects.json`.
+Cada proyecto vive en `src/assets/proyectos/<slug>/`, donde `<slug>` coincide exactamente con el `id` en `src/data/projects/*.json`.
 
-- `portada.webp` es la imagen principal.
-- El resto de imágenes de la galería se nombran con un número: `1.webp`, `2.webp`, etc.
-- En `projects.json` solo se guarda el nombre del archivo (`cover` y `gallery[].file`); la ruta se resuelve con `getProjectImage` de `src/lib/assets.ts`.
+- `portada.webp` es la imagen principal usada en tarjetas y listados.
+- Las capturas de la galería se numeran secuencialmente: `1.webp`, `2.webp`, etc.
+- En los JSON solo se almacena el nombre de archivo (`cover` y `gallery[].file`); `src/lib/media/assets.ts` lo resuelve mediante `import.meta.glob` y `src/lib/media/images.ts` genera variantes WebP responsivas (`srcSet`).
 
-### Reglas
+### Reglas de mantenimiento
 
-- Una sola portada canónica por proyecto.
-- No repetir el mismo binario en varias carpetas: se comprueba con `sha256sum`.
-- Si se reemplaza una captura, se conserva el nombre para no tocar los datos.
-- Las imágenes se sirven optimizadas mediante el componente `Image` de Astro.
+- Mantén una única portada canónica por proyecto.
+- Evita duplicar binarios entre carpetas (puedes verificar con `sha256sum`).
+- Si reemplazas una captura, conserva el nombre de archivo cuando sea posible para no modificar los JSON.
+- Usa formatos modernos (`webp` o `avif`) con dimensiones acordes a `16:10` o `16:9`.
 
 ## Imágenes generales
 
-- `src/assets/imagenes/logo.webp`: retrato usado en el hero.
-- `src/assets/imagenes/retrato-cv.jpg`: foto usada en la página del CV. Es la única copia del retrato.
+- `src/assets/imagenes/logo.webp`: retrato utilizado en el hero.
+- `src/assets/imagenes/retrato-cv.jpg`: foto utilizada en la página `/cv/`.
 
-## Fuentes
+## Fuentes locales
 
-- `src/assets/fuentes/outfit.woff2`
-- `src/assets/fuentes/plus-jakarta-sans.woff2`
-- `src/assets/fuentes/jetbrains-mono.woff2`
+- `src/assets/fuentes/outfit.woff2` (`Outfit`)
+- `src/assets/fuentes/plus-jakarta-sans.woff2` (`Plus Jakarta Sans`)
+- `src/assets/fuentes/jetbrains-mono.woff2` (`JetBrains Mono`)
 
-Se declaran en `src/styles/fonts.css`. No se usan CDN ni Google Fonts.
+Declaradas en `src/styles/core/fonts.css` con `font-display: swap` junto a las tipografías locales empaquetadas en `BaseLayout.astro`. Cero peticiones a Google Fonts o CDNs externos.

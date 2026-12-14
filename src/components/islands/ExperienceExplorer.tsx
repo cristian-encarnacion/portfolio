@@ -1,29 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
-import type { Experience } from '../../lib/content';
+import { isCurrentPeriod } from '../../lib/domain/date-utils';
+import { filterExperience } from '../../lib/domain/search';
+import type { Experience } from '../../lib/schemas/portfolio';
+import SearchField from '../ui/SearchField';
 
-export default function ExperienceExplorer({ items }: { items: Experience[] }) {
+export default function ExperienceExplorer({ items }: { items: readonly Experience[] }) {
   const [query, setQuery] = useState('');
 
-  const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    if (!term) return items;
-
-    return items.filter((item) =>
-      [
-        item.role,
-        item.company,
-        item.location,
-        item.period,
-        item.summary,
-        item.achievements?.join(' ') ?? '',
-        item.stack?.join(' ') ?? '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(term),
-    );
-  }, [items, query]);
+  const filtered = useMemo(() => filterExperience(items, query), [items, query]);
 
   return (
     <section id="experiencia" className="section container">
@@ -36,27 +20,12 @@ export default function ExperienceExplorer({ items }: { items: Experience[] }) {
           </p>
         </div>
 
-        <div className="search-field">
-          <Search size={16} aria-hidden="true" className="search-field__icon" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar rol, empresa o tecnología..."
-            aria-label="Buscar en experiencia profesional"
-            className="search-field__input"
-          />
-          {query && (
-            <button
-              type="button"
-              className="search-field__clear"
-              onClick={() => setQuery('')}
-              aria-label="Limpiar búsqueda"
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Buscar rol, empresa o tecnología..."
+          ariaLabel="Buscar en experiencia profesional"
+        />
       </div>
 
       {filtered.length === 0 ? (
@@ -68,30 +37,37 @@ export default function ExperienceExplorer({ items }: { items: Experience[] }) {
         </div>
       ) : (
         <div className="experience-list">
-          {filtered.map((item) => (
-            <article key={item.id} className="experience-item">
-              <div className="experience-item__aside">
-                <p className="experience-item__period mono">{item.period}</p>
-                <p className="experience-item__company">
-                  {item.company} · {item.location}
-                </p>
-              </div>
-              <div className="experience-item__body">
-                <h2 className="experience-item__role">{item.role}</h2>
-                <p className="experience-item__summary">{item.summary}</p>
-                {item.achievements && item.achievements.length > 0 && (
-                  <ul className="experience-item__achievements">
-                    {item.achievements.map((achievement) => (
-                      <li key={achievement}>{achievement}</li>
-                    ))}
-                  </ul>
-                )}
-                {item.stack && item.stack.length > 0 && (
-                  <p className="experience-item__stack">{item.stack.join(' · ')}</p>
-                )}
-              </div>
-            </article>
-          ))}
+          {filtered.map((item) => {
+            const current = isCurrentPeriod(item.period);
+            return (
+              <article key={item.id} className="experience-item">
+                <div className="experience-item__aside">
+                  <p
+                    className={`experience-item__period mono${current ? ' nido-status nido-status--ok' : ''}`}
+                  >
+                    {current ? `● ${item.period}` : item.period}
+                  </p>
+                  <p className="experience-item__company">
+                    {item.company} · {item.location}
+                  </p>
+                </div>
+                <div className="experience-item__body">
+                  <h2 className="experience-item__role">{item.role}</h2>
+                  <p className="experience-item__summary">{item.summary}</p>
+                  {item.achievements && item.achievements.length > 0 && (
+                    <ul className="experience-item__achievements">
+                      {item.achievements.map((achievement) => (
+                        <li key={achievement}>{achievement}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {item.stack && item.stack.length > 0 && (
+                    <p className="experience-item__stack">{item.stack.join(' · ')}</p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </section>

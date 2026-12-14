@@ -1,12 +1,14 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactSection from '../../components/ContactSection.astro';
-import ProjectGallery, { type GalleryImage } from '../../components/islands/ProjectGallery';
 import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react';
-import { getProjectImage } from '../../lib/assets';
-import { contact, profile, projects, type Project } from '../../lib/content';
-import { buildGmailComposeUrl } from '../../lib/gmail';
-import { withBase } from '../../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGallery from '../../components/islands/ProjectGallery';
+import ContactSection from '../../components/sections/ContactSection.astro';
+import ProjectMetaAside from '../../components/sections/ProjectMetaAside.astro';
+import { contact, profile, projects } from '../../lib/domain/portfolio';
+import { getProjectGalleryImages } from '../../lib/media/assets';
+import type { Project } from '../../lib/schemas/portfolio';
+import { buildGmailComposeUrl } from '../../lib/utils/gmail';
+import { withBase } from '../../lib/utils/url';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -20,28 +22,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-
-const galleryFiles =
-  project.gallery.length > 0
-    ? project.gallery
-    : project.cover
-      ? [{ file: project.cover, alt: project.coverAlt, caption: '' }]
-      : [];
-
-const images: GalleryImage[] = galleryFiles.flatMap((item) => {
-  const image = getProjectImage(project.id, item.file);
-  if (!image) return [];
-  return [
-    {
-      src: image.src,
-      alt: item.alt,
-      caption: item.caption,
-      width: image.width,
-      height: image.height,
-    },
-  ];
-});
-
+const images = getProjectGalleryImages(project);
 const ogImage = images[0]?.src;
 
 const inquiryUrl = buildGmailComposeUrl({
@@ -74,7 +55,9 @@ const inquiryUrl = buildGmailComposeUrl({
 
     <header class="project-detail__header">
       <p class="section-kicker">{project.clientOrContext}</p>
-      <h1 class="project-detail__title">{project.title}</h1>
+      <h1 class="project-detail__title" transition:name={`project-title-${project.id}`}>
+        {project.title}
+      </h1>
       <p class="project-detail__summary">{project.summary}</p>
       {project.links && project.links.length > 0 && (
         <div class="project-detail__links">
@@ -93,27 +76,12 @@ const inquiryUrl = buildGmailComposeUrl({
       )}
     </header>
 
-    <ProjectGallery images={images} title={project.title} client:load />
+    <div transition:name={`project-media-${project.id}`}>
+      <ProjectGallery images={images} title={project.title} client:load />
+    </div>
 
     <div class="project-detail__grid">
-      <aside class="project-detail__aside">
-        <div>
-          <p class="project-detail__label">Impacto</p>
-          <p class="project-detail__impact">{project.impact}</p>
-        </div>
-        <div class="project-detail__aside-block">
-          <p class="project-detail__label">Año y categoría</p>
-          <p class="project-detail__value mono">
-            {project.year} · {project.category}
-          </p>
-        </div>
-        {project.stack && project.stack.length > 0 && (
-          <div class="project-detail__aside-block">
-            <p class="project-detail__label">Stack</p>
-            <p class="project-detail__value">{project.stack.join(' · ')}</p>
-          </div>
-        )}
-      </aside>
+      <ProjectMetaAside project={project} />
 
       <div class="project-detail__content">
         <div>
