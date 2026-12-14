@@ -211,7 +211,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .cv-page {
     padding-block: 1.5rem 3rem;
   }
@@ -232,100 +232,5 @@
 
   .cv__contact li + li::before {
     display: none;
-  }
-}
-
-@media print {
-  @page {
-    size: A4;
-    margin: 14mm;
-  }
-
-  html,
-  body {
-    background: #ffffff !important;
-    color: #18181b !important;
-  }
-
-  .site-header,
-  .site-footer,
-  .skip-link,
-  .ambient-bg,
-  .marquee-strip,
-  .header-progress,
-  .cv__toolbar {
-    display: none !important;
-  }
-
-  .cv-page {
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
-  }
-
-  .cv {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: #ffffff;
-    color: #18181b;
-    box-shadow: none;
-  }
-
-  .cv__header {
-    border-bottom-color: #18181b;
-  }
-
-  .cv__name,
-  .cv__entry-title,
-  .cv__skill-group strong {
-    color: #09090b;
-  }
-
-  .cv__role,
-  .cv__section h2,
-  .cv__entry-meta {
-    color: #52525b;
-  }
-
-  .cv__section h2 {
-    border-bottom-color: #d4d4d8;
-    break-after: avoid;
-  }
-
-  .cv__text,
-  .cv__list,
-  .cv__skill-group,
-  .cv__contact a {
-    color: #27272a;
-  }
-
-  .cv__entry:not(:last-child) {
-    border-bottom-color: #e4e4e7;
-  }
-
-  .cv__skill-group {
-    padding: 0.35rem 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .cv__entry,
-  .cv__skill-group {
-    break-inside: avoid;
-  }
-
-  .cv__photo {
-    filter: grayscale(1);
-    border-color: #d4d4d8;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none !important;
   }
 }

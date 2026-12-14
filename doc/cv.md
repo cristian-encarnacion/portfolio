@@ -20,27 +20,27 @@ npm run build
 npm run cv:pdf
 ```
 
-Si vas a generar el PDF para despliegue bajo subruta (`/portfolio/`):
+Si vas a generar el PDF para despliegue bajo subruta (`/portfolio/`), el script detecta automáticamente el `BASE_PATH` con el que se compiló `dist/cv/index.html` (o puedes forzarlo):
 
 ```bash
-BASE_PATH=/portfolio/ npm run build
-BASE_PATH=/portfolio/ npm run cv:pdf
+BASE_PATH=/portfolio/ pnpm build
+pnpm cv:pdf
 ```
 
 ### Qué hace `scripts/generar-cv.mjs`
 
-1. Verifica que exista `dist/cv/index.html`.
-2. Levanta un servidor estático temporal para `dist/` bajo `BASE_PATH` (por defecto `/`).
-3. Abre `<base>cv/` con Chrome/Chromium headless e imprime la página en PDF sin encabezados ni pies de navegador.
+1. Verifica que exista `dist/cv/index.html` y detecta su `BASE_PATH` (si no se definió `BASE_PATH`).
+2. Levanta un servidor estático temporal en `127.0.0.1` sirviendo `dist/` (con soporte para `.woff`, `.woff2`, `.webp`, `.avif` y reporte de recursos faltantes).
+3. Abre `<base>cv/` en Chrome/Chromium headless por DevTools (`CDP`), espera a que carguen todas las fuentes (`document.fonts.ready`) y la foto (`img.decode()`), activa `@media print` e imprime el PDF sin encabezados de navegador.
 4. Guarda el archivo resultante en `public/cv/cristian-encarnacion-cv.pdf` y lo copia dentro de `dist/cv/`.
 
 ### Requisitos y variables opcionales
 
-- Google Chrome, Google Chrome Stable o Chromium instalados en el sistema.
+- Node.js `>= 22` y Google Chrome, Google Chrome Stable o Chromium instalados en el sistema.
 - `CHROME_PATH`: ruta manual al ejecutable si no está en el `PATH`.
 - `CV_PORT`: puerto del servidor temporal (por defecto `4323`).
-- `BASE_PATH`: ruta base de montaje (por defecto `/`).
+- `BASE_PATH`: ruta base de montaje opcional (si se omite, se infiere de `dist/cv/index.html`).
 
 ## Descarga
 
-`src/data/contact.json` apunta a `cv/cristian-encarnacion-cv.pdf`. El botón «Descargar CV» usa `withBase()` para resolver correctamente la ruta tanto en raíz `/` como bajo subrutas.
+`src/data/contact.json` apunta a `cv/cristian-encarnacion-cv.pdf`. El botón «Descargar PDF» usa `withBase()` para resolver correctamente la ruta tanto en raíz `/` como bajo subrutas.
