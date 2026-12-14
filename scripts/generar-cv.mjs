@@ -210,11 +210,11 @@ async function waitForDevToolsPort(child) {
     const onData = (chunk) => {
       const text = chunk.toString();
       buffer += text;
-      const match = buffer.match(/DevTools listening on ws:\/\/[^:]+:(\d+)\//);
+      const match = buffer.match(/DevTools listening on (ws:\/\/[^\s]+)/);
       if (match) {
         clearTimeout(timer);
         child.stderr.off('data', onData);
-        resolve(Number(match[1]));
+        resolve(Number(new URL(match[1]).port));
       }
 
       const filtered = text.split('\n').filter((line) => line && !isHarmlessChromeNoise(line) && !/DevTools listening/.test(line));
@@ -299,6 +299,8 @@ async function generatePdfWithCdp(chrome, pageUrl) {
     await client.send('Page.navigate', { url: pageUrl });
     await loadPromise;
 
+    await client.send('Emulation.setEmulatedMedia', { media: 'print' });
+
     const evalResult = await client.send('Runtime.evaluate', {
       expression: waitAssetsScript,
       awaitPromise: true,
@@ -309,12 +311,6 @@ async function generatePdfWithCdp(chrome, pageUrl) {
     if (brokenImages.length > 0) {
       throw new Error(`No se pudieron cargar imágenes del CV: ${brokenImages.join(', ')}`);
     }
-
-    await client.send('Emulation.setEmulatedMedia', { media: 'print' });
-    await client.send('Runtime.evaluate', {
-      expression: 'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))',
-      awaitPromise: true,
-    });
 
     const pdf = await client.send('Page.printToPDF', {
       printBackground: true,
