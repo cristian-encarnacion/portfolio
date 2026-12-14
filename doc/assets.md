@@ -38,8 +38,8 @@ Cada proyecto vive en `src/assets/proyectos/<slug>/`, donde `<slug>` coincide ex
 
 ## Fuentes locales
 
-- `src/assets/fuentes/outfit.woff2` (`Outfit`)
-- `src/assets/fuentes/plus-jakarta-sans.woff2` (`Plus Jakarta Sans`)
-- `src/assets/fuentes/jetbrains-mono.woff2` (`JetBrains Mono`)
+- `@fontsource/quicksand` (`Quicksand` 600/700, títulos y display)
+- `@fontsource/nunito` (`Nunito` 400/500/600/700, cuerpo e interfaz)
+- `src/assets/fuentes/jetbrains-mono.woff2` (`JetBrains Mono`, métricas, fechas y metadatos)
 
-Declaradas en `src/styles/core/fonts.css` con `font-display: swap` junto a las tipografías locales empaquetadas en `BaseLayout.astro`. Cero peticiones a Google Fonts o CDNs externos.
+`JetBrains Mono` se declara en `src/styles/core/fonts.css` con `font-display: swap` y las familias `Quicksand` y `Nunito` se empaquetan localmente desde `BaseLayout.astro`. Cero peticiones a Google Fonts o CDNs externos.

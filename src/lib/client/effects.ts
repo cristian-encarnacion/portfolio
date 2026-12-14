@@ -30,11 +30,20 @@ function handlePointerMove(event: PointerEvent): void {
   target.style.setProperty('--my', `${event.clientY - rect.top}px`);
 }
 
+function handleDocumentClick(event: MouseEvent): void {
+  const trigger =
+    event.target instanceof Element ? event.target.closest<HTMLElement>('[data-print-cv]') : null;
+  if (trigger) {
+    window.print();
+  }
+}
+
 function bindGlobalListeners(): void {
   if (listenersBound) return;
   listenersBound = true;
 
   window.addEventListener('scroll', handleScroll, { passive: true });
+  document.addEventListener('click', handleDocumentClick);
 
   if (!prefersReducedMotion() && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.addEventListener('pointermove', handlePointerMove, { passive: true });

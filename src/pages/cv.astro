@@ -1,108 +1,145 @@
 ---
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowLeft, Download, Printer } from 'lucide-react';
 import retrato from '../assets/imagenes/retrato-cv.jpg';
-import { education, experience, profile, projects, skills } from '../lib/domain/portfolio';
-import '../styles/pages/cv.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contact, education, experience, profile, projects, skills } from '../lib/domain/portfolio';
+import { withBase } from '../lib/utils/url';
+
+const cvPdfHref = contact.cvUrl ? withBase(`/${contact.cvUrl}`) : undefined;
 ---
 
 <BaseLayout
   title={`CV — ${profile.name}`}
   description={`Currículum de ${profile.name}, ${profile.kicker}.`}
 >
-  <article class="cv">
-    <header class="cv__header">
-      <div>
-        <h1 class="cv__name">{profile.name}</h1>
-        <p class="cv__role">{profile.kicker}</p>
-        <ul class="cv__contact">
-          <li>{profile.location}</li>
-          <li>809-271-9505</li>
-          <li>{profile.email}</li>
-          <li>github: cristian-encarnacion</li>
-          <li>linkedin: cristian-encarnacion-8hbw</li>
-        </ul>
-      </div>
-      <Image
-        src={retrato}
-        alt={`Retrato de ${profile.name}`}
-        width={208}
-        height={208}
-        class="cv__photo"
-        loading="eager"
-      />
-    </header>
+  <div class="cv-page container">
+    <div class="cv__toolbar">
+      <a class="back-link" href={withBase('/')}>
+        <ArrowLeft size={14} aria-hidden="true" />
+        <span>Volver al inicio</span>
+      </a>
 
-    <section class="cv__section">
-      <h2>Perfil</h2>
-      <div class="cv__section-body">
-        <p class="cv__text">{profile.bio}</p>
-      </div>
-    </section>
+      <div class="cv__toolbar-actions">
+        <button type="button" class="button button--outline" data-print-cv>
+          <Printer size={15} aria-hidden="true" />
+          <span>Imprimir / Guardar PDF</span>
+        </button>
 
-    <section class="cv__section">
-      <h2>Experiencia profesional</h2>
-      <div class="cv__section-body">
-        {experience.map((item) => (
-          <article class="cv__entry">
-            <div class="cv__entry-header">
-              <h3 class="cv__entry-title">{item.role}</h3>
-              <p class="cv__entry-meta">{item.period}</p>
-            </div>
-            <p class="cv__entry-sub">{item.company} · {item.location}</p>
-            <p class="cv__text">{item.summary}</p>
-            {item.achievements && item.achievements.length > 0 && (
-              <ul class="cv__list">
-                {item.achievements.map((achievement) => (
-                  <li>{achievement}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))}
+        {cvPdfHref && (
+          <a class="button button--primary" href={cvPdfHref} download>
+            <Download size={15} aria-hidden="true" />
+            <span>Descargar PDF</span>
+          </a>
+        )}
       </div>
-    </section>
+    </div>
 
-    <section class="cv__section">
-      <h2>Formación académica</h2>
-      <div class="cv__section-body">
-        {education.map((item) => (
-          <article class="cv__entry">
-            <div class="cv__entry-header">
-              <h3 class="cv__entry-title">{item.degree}</h3>
-              <p class="cv__entry-meta">{item.status}</p>
-            </div>
-            <p class="cv__entry-sub">{item.institution}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <article class="cv">
+      <header class="cv__header">
+        <div>
+          <h1 class="cv__name">{profile.name}</h1>
+          <p class="cv__role">{profile.kicker}</p>
+          <ul class="cv__contact">
+            <li>{profile.location}</li>
+            <li>809-271-9505</li>
+            <li>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </li>
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                github.com/cristian-encarnacion
+              </a>
+            </li>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/cristian-encarnacion-8hbw
+              </a>
+            </li>
+          </ul>
+        </div>
+        <Image
+          src={retrato}
+          alt={`Retrato de ${profile.name}`}
+          width={208}
+          height={208}
+          class="cv__photo"
+          loading="eager"
+          decoding="async"
+        />
+      </header>
 
-    <section class="cv__section">
-      <h2>Habilidades técnicas</h2>
-      <div class="cv__section-body">
-        {skills.map((group) => (
-          <p class="cv__skill-group">
-            <strong>{group.category}:</strong> {group.items.map((item) => item.name).join(', ')}
-          </p>
-        ))}
-      </div>
-    </section>
+      <section class="cv__section">
+        <h2>Perfil</h2>
+        <div class="cv__section-body">
+          <p class="cv__text">{profile.bio}</p>
+        </div>
+      </section>
 
-    <section class="cv__section">
-      <h2>Proyectos</h2>
-      <div class="cv__section-body">
-        {projects.map((project) => (
-          <article class="cv__entry">
-            <div class="cv__entry-header">
-              <h3 class="cv__entry-title">{project.title}</h3>
-              <p class="cv__entry-meta">{project.year} · {project.category}</p>
-            </div>
-            <p class="cv__entry-sub">{project.clientOrContext}</p>
-            <p class="cv__text">{project.summary}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  </article>
+      <section class="cv__section">
+        <h2>Experiencia profesional</h2>
+        <div class="cv__section-body">
+          {experience.map((item) => (
+            <article class="cv__entry">
+              <div class="cv__entry-header">
+                <h3 class="cv__entry-title">{item.role}</h3>
+                <p class="cv__entry-meta">{item.period}</p>
+              </div>
+              <p class="cv__entry-sub">{item.company} · {item.location}</p>
+              <p class="cv__text">{item.summary}</p>
+              {item.achievements && item.achievements.length > 0 && (
+                <ul class="cv__list">
+                  {item.achievements.map((achievement) => (
+                    <li>{achievement}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cv__section">
+        <h2>Formación académica</h2>
+        <div class="cv__section-body">
+          {education.map((item) => (
+            <article class="cv__entry">
+              <div class="cv__entry-header">
+                <h3 class="cv__entry-title">{item.degree}</h3>
+                <p class="cv__entry-meta">{item.status}</p>
+              </div>
+              <p class="cv__entry-sub">{item.institution}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cv__section">
+        <h2>Habilidades técnicas</h2>
+        <div class="cv__section-body cv__skills-list">
+          {skills.map((group) => (
+            <p class="cv__skill-group">
+              <strong>{group.category}:</strong> {group.items.map((item) => item.name).join(', ')}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section class="cv__section">
+        <h2>Proyectos</h2>
+        <div class="cv__section-body">
+          {projects.map((project) => (
+            <article class="cv__entry">
+              <div class="cv__entry-header">
+                <h3 class="cv__entry-title">{project.title}</h3>
+                <p class="cv__entry-meta">{project.year} · {project.category}</p>
+              </div>
+              <p class="cv__entry-sub">{project.clientOrContext}</p>
+              <p class="cv__text">{project.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </article>
+  </div>
 </BaseLayout>

@@ -6,7 +6,7 @@ El CV tiene una única fuente de verdad: los archivos JSON de `src/data/`. La p�
 
 - Archivo: `src/pages/cv.astro`
 - Ruta local por defecto: `/cv/` (o `/portfolio/cv/` cuando `BASE_PATH=/portfolio/`)
-- Estilos: `src/styles/cv.css` (incluye reglas `@media print` en formato A4 y oculta el fondo animado, la cabecera y el pie)
+- Estilos: `src/styles/pages/cv.css` (incluido en `global.css` con reglas `@media print` en formato A4 y ocultando fondo animado, cabecera, barra superior y pie)
 - Foto: `src/assets/imagenes/retrato-cv.jpg`
 
 La página toma información de `profile`, `experience`, `projects`, `skills` y `education`. Al editar cualquiera de los JSON, el CV HTML se actualiza en la siguiente compilación.
