@@ -28,7 +28,6 @@ const profileSchema = z.object({
   linkedin: z.url(),
   heroImage: nonEmpty,
   heroImageAlt: nonEmpty,
-  metrics: z.array(metricSchema).min(1),
 });
 
 const skillItemSchema = z.object({

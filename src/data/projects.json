@@ -50,7 +50,7 @@
         "caption": "Gestión de la cuenta de superadministrador"
       }
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "b2m",
@@ -138,7 +138,7 @@
         "caption": "Detalle de sorteo y premio acumulado"
       }
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "visas-united-states",
@@ -289,7 +289,12 @@
     "challenge": "Un AppImage llega como un archivo suelto que hay que hacer ejecutable y recordar dónde quedó. Sin un acceso en el menú ni un registro de versiones, actualizar o limpiar una aplicación implicaba repetir pasos manuales y dejar restos por el sistema.",
     "solution": "Construí la app con Tauri 2, React y Rust. El núcleo en Rust copia el AppImage a una carpeta administrada, extrae metadatos e íconos y escribe el archivo .desktop; React gestiona la lista, los filtros y los diálogos. La ejecución reintenta sin FUSE 2 cuando hace falta, y la actualización conserva nombre, ícono y categorías. Todo el estado vive en un JSON local con respaldo.",
     "impact": "Gestión nativa de AppImage en Linux: accesos en el menú, actualizaciones sin perder ajustes y ejecución compatible incluso sin FUSE 2.",
-    "stack": ["Tauri 2", "Rust", "React", "TypeScript"],
+    "stack": [
+      "Tauri 2",
+      "Rust",
+      "React",
+      "TypeScript"
+    ],
     "links": [
       {
         "label": "Sitio y descargas",
@@ -324,7 +329,13 @@
     "challenge": "Planear una base en el juego implica calcular materiales por nivel, respetar límites de colocación y evitar errores que cuestan recursos. Hacerlo a mano o por prueba y error dentro del juego hace lento comparar diseños.",
     "solution": "Construí el editor con React, TypeScript y Zustand sobre una cuadrícula isométrica con cámara rotatoria. El motor de dominio calcula costos acumulativos, valida reglas de colocación (suelo requerido, colisiones, límites y zonas) y soporta mejora masiva. El estado se persiste en localStorage y el diseño se puede compartir como JSON.",
     "impact": "Permite diseñar y validar una base antes de construirla en el juego, con el costo total de materiales visible por nivel.",
-    "stack": ["React", "TypeScript", "Vite", "Zustand", "Tailwind CSS"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "Tailwind CSS"
+    ],
     "cover": "portada.webp",
     "coverAlt": "Editor isométrico de bases de Last Day on Build",
     "gallery": [
@@ -354,7 +365,7 @@
         "caption": "Gestión de bases y acceso al constructor"
       }
     ],
-    "featured": true
+    "featured": false
   },
   {
     "id": "open-with-code",

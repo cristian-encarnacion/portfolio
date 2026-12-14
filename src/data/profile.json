@@ -2,31 +2,13 @@
   "name": "Cristian Encarnacion",
   "shortName": "Cristian Encarnacion",
   "kicker": "Software Engineer · Full Stack Developer",
-  "headline": "Hola, me llamo Cristian Encarnacion.",
-  "bio": "Ingeniero de software full-stack. Diseño y desarrollo aplicaciones web y móviles de punta a punta para el sector público y clientes privados.",
+  "headline": "Construyo productos digitales sólidos, de punta a punta.",
+  "bio": "Ingeniero de software full-stack. Diseño y desarrollo aplicaciones web y móviles para el sector público y clientes privados, desde la arquitectura hasta el despliegue.",
   "availabilityBadge": "Disponible para proyectos y equipos",
   "location": "Santo Domingo, República Dominicana",
   "email": "cristianjosue0610@gmail.com",
   "github": "https://github.com/cristian-encarnacion",
   "linkedin": "https://www.linkedin.com/in/cristian-encarnacion-8hbw",
   "heroImage": "logo.webp",
-  "heroImageAlt": "Retrato en blanco y negro de Cristian Encarnacion",
-  "metrics": [
-    {
-      "value": "4+",
-      "label": "Años de experiencia"
-    },
-    {
-      "value": "0",
-      "label": "Proyectos"
-    },
-    {
-      "value": "0",
-      "label": "Áreas técnicas"
-    },
-    {
-      "value": "100%",
-      "label": "Ciclo completo"
-    }
-  ]
+  "heroImageAlt": "Retrato en blanco y negro de Cristian Encarnacion"
 }
